@@ -97,3 +97,29 @@ Paket- oder Modell-Download den Nutzer fragen. Kein automatischer Download als F
 Alle Medien und VOD-Transkripte bleiben außerhalb von Git. Tests erzeugen eigene Medien und ersetzen
 Whisper-Inferenz durch einen Testadapter; sie laden keine Modelle und berühren keine echten Benutzerdaten.
 Der Lauf mit dem Kalibrierungs-VOD und seine Gate-Ergebnisse stehen in `PROJECT_STATE.md`.
+
+## Phase 2b: Ranking ohne API
+
+Ein Agent liest die Fenster nach [`prompts/ranking_v1.md`](prompts/ranking_v1.md) und schreibt einen
+**Entwurf** als JSON in den Datenordner, etwa `<daten>\quellen\<source_id>\entwuerfe\ranking_v1-runde1.json`.
+Er bleibt außerhalb von Git, weil er Transkriptzitate enthält. Das Skript rechnet die Priorität,
+prüft den Entwurf und schreibt eine neue, unveränderliche Version:
+
+```powershell
+$id = 'b4f2fc4c7c0f3c6adf691fcb050c69e94b7a6648c2890af8a2347977c1036d9b-a0'
+$env:PYTHONIOENCODING = 'utf-8'   # Umlaute in der Konsolenausgabe
+uv run --offline --locked ttclip candidates $id --draft "C:\Users\nilsv\TTClipping-Daten\quellen\$id\entwuerfe\ranking_v1-runde1.json"
+uv run --offline --locked ttclip candidates-check $id
+```
+
+- `candidates` schreibt `<daten>\quellen\<source_id>\candidates\<version>\candidates.json` (Top 5 und
+  `also_considered`) sowie `manifest.json` mit SHA-256 von Prompt, Fenstern, Entwurf und Ergebnis.
+  Ist der Entwurf ungültig, wird nichts geschrieben; die Fehler stehen einzeln in der Meldung.
+- Geprüft wird: Zeiten als ganzzahlige ms innerhalb der Quelle, `start ≤ peak < end`, Clipdauer
+  (hart 5–180 s, Warnung außerhalb 20–60 s), Werte 0–4 oder `null` mit Begründung je Kriterium,
+  `null` nur mit Unsicherheit ≥ `medium`, wörtliche Belege gegen das Transkript, ein Beleg nahe
+  `peak_ms`, vollständige `window_ids`, eindeutige Event-IDs, keine Überschneidung über 50 %, Sortierung.
+- `candidates-check [--version <v>]` prüft eine gespeicherte Version erneut, auch auf nachträgliche
+  Änderungen an Ergebnis, Prompt oder Fenstern. Exit-Code 1 bei Fehlern.
+- `priority = 25 × Σ(Gewicht × Wert)` nach BAUPLAN §7. Bei `null` bleibt `priority` `null`;
+  sortiert wird dann nach `priority_lower` (null als 0). Gleichstand: geringere Unsicherheit, dann früherer Start.

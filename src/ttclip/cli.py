@@ -60,6 +60,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_windows.add_argument("source_id")
     p_windows.add_argument("--transcript-version")
     p_windows.add_argument("--signals-version")
+    p_cand = sub.add_parser("candidates", help="Ranking-Entwurf prüfen und als candidates.json versionieren")
+    p_cand.add_argument("source_id")
+    p_cand.add_argument("--draft", type=Path, required=True, help="Entwurf nach prompts/ranking_v1.md")
+    p_check = sub.add_parser("candidates-check", help="Gespeicherte candidates.json erneut prüfen")
+    p_check.add_argument("source_id")
+    p_check.add_argument("--version", help="Kandidatenversion (Standard: jüngste)")
     return parser
 
 
@@ -114,6 +120,14 @@ def cmd_pipeline(args, config) -> int:
         elif args.command == "signals":
             from ttclip.signals import signals
             result = signals(config.data_root, args.source_id, ffmpeg)
+        elif args.command == "candidates":
+            from ttclip.ranking import candidates
+            result = candidates(config.data_root, args.source_id, args.draft)
+        elif args.command == "candidates-check":
+            from ttclip.ranking import check_candidates
+            result = check_candidates(config.data_root, args.source_id, args.version)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return EXIT_OK if result["ok"] else EXIT_FAIL
         else:
             from ttclip.windows import windows
             result = windows(config.data_root, args.source_id, transcript_version=args.transcript_version,
@@ -135,5 +149,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Fehler in der Konfiguration: {exc}", file=sys.stderr)
         return EXIT_USAGE
     commands = {"doctor": cmd_doctor, "probe": cmd_probe,
-                **{name: cmd_pipeline for name in ("ingest", "transcribe", "signals", "windows")}}
+                **{name: cmd_pipeline for name in ("ingest", "transcribe", "signals", "windows",
+                                                 "candidates", "candidates-check")}}
     return commands[args.command](args, config)

@@ -1,10 +1,51 @@
 # Projektstatus
 
-Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `main` (Phase 2a gemergt)
+Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `phase-2b-runde1` (von `main`, noch nicht gemergt)
 
 ## Aktuelle Phase
 
-**Phase 2a (lokale Pipeline): abgeschlossen, technisches Gate bestanden.** Ausschließlich `ingest`, `transcribe`, `signals`, `windows`; Phase 2b/2c nicht begonnen. Phase 0 bleibt abgeschlossen. Fünf Nutzerhighlights liegen als lokale Rohfassung vor; Crayo-Bewertung weiterhin offen (D-17).
+**Phase 2b, Runde 1 (Ranking ohne API): umgesetzt, Prüfungen bestanden.** Auf `phase-2b-runde1`
+gepusht, noch nicht nach `main` gemergt. Runde 2 und Phase 2c nicht begonnen.
+Phase 2a bleibt abgeschlossen (technisches Gate bestanden). Fünf Nutzerhighlights liegen als
+lokale Rohfassung vor; die Vergleichsbewertung (D-16/D-17) bleibt offen.
+
+## Phase 2b · Runde 1
+
+Erstellt am 11.11.2026 in einem frischen Kontext durch claude-opus-5-5 (Claude Code, Abo).
+**Kein API-Aufruf, kein Download, keine Kosten** (daher kein CostLog-Eintrag).
+
+**Unabhängigkeit:** Gelesen wurden `AGENTS.md`, `PROJECT_STATE.md`, BAUPLAN Phase 2, §6, §7 und §14,
+`docs/WERKZEUGE.md`, die 30 Fenster, `signals.json` und `source.json`. Nicht geöffnet wurden
+`TTClipping-Daten\referenz\`, Nutzer-Highlights, Ergebnisse externer Werkzeuge, Beispiele und
+`docs/DECISIONS.md`. Beim Lesen von BAUPLAN Phase 3 war eine Zeile zum Ergebnis eines externen
+Werkzeugs sichtbar. Sie betrifft nur den Bildausschnitt und nennt keine Momente.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `prompts/ranking_v1.md` nach §7 (Gewichte, 0–4, `null`, Ausschlüsse, Duplikate, Ausgabeschema) | erledigt; SHA-256 steht im Manifest jeder Kandidatenversion |
+| Entwurf gegen 30 Fenster validiert | erster Lauf **fehlgeschlagen**: drei unvollständige `window_ids` (E06, E09, E11) erkannt, nichts geschrieben. Nach Korrektur bestanden |
+| `ttclip candidates` am Kalibrierungs-VOD | bestanden: Version `20261111T224038446867-e892f0666563`, Top 5 + 7 weitere bewertet, 2 Ausschlüsse |
+| `ttclip candidates-check` (Bash und PowerShell) | bestanden: Hashes, Zeiten innerhalb `[0, 2205106]`, Werte, Belege, keine doppelten Events. 2 Warnungen: E05 19,7 s und E08 19,5 s unter typischen 20 s |
+| Tests (`uv run --locked pytest`) | bestanden: 107 Tests (75 bisherige + 32 neue in `tests/test_ranking.py`), synthetische Daten |
+| Redaktionelle Qualität der Vorschläge | **nicht ausgeführt**: Bild nicht angesehen, keine Vorschau. Gehört zu Phase 2c (blinde Bewertung) |
+
+Top 5 (Quellzeit in ms, Priorität 0–100):
+
+| Rang | Event | Arbeitstitel | Intervall | Priorität | Unsicherheit |
+|---|---|---|---|---|---|
+| 1 | E01 | Game Over wegen schlechtem Rizz | [540000, 569300) | 86,25 | mittel |
+| 2 | E02 | Banküberfall: nur 200.000 für drei | [125000, 156300) | 75 | niedrig |
+| 3 | E03 | Saul Goodman ruft die Bullen | [710000, 746800) | 75 | mittel |
+| 4 | E04 | Flucht vor dem Zug | [261500, 290600) | 75 | hoch |
+| 5 | E05 | Zwei Minuten GTA und alles kaputt | [469500, 489200) | 68,75 | mittel |
+
+- Ergebnis und Begründungen: `TTClipping-Daten\quellen\<source_id>\candidates\20261111T224038446867-e892f0666563\candidates.json`
+  (nicht in Git, enthält Transkriptzitate); Entwurf unter `...\entwuerfe\ranking_v1-runde1.json`.
+- Beobachtungen zum Material: GTA-5-Story-Modus statt RP und ein bereits geschnittener
+  YouTube-Zusammenschnitt. Daher ist `audience` höchstens 3. Mehrere Pointen passieren nur im Bild
+  (E04, E12 mit `payoff = null`). Ein Bereich mit rassistischen Beleidigungen im Spieldialog
+  ist als Plattformrisiko vermerkt, nicht als Kandidat. E03 und E05 teilen das Thema Fahr-Chaos
+  (Vielfaltshinweis im Ergebnis).
 
 ## Gate Phase 2a
 
@@ -79,6 +120,10 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 
 ## Erledigt (mit Beleg)
 
+- 11.11.: Phase 2b Runde 1 auf `phase-2b-runde1`: versionierter Prompt `prompts/ranking_v1.md`,
+  Modul `src/ttclip/ranking.py` mit `ttclip candidates` (Entwurf prüfen, Priorität rechnen,
+  unveränderlich versionieren) und `ttclip candidates-check`, 32 neue Tests, README-Abschnitt.
+  Ergebnis am Kalibrierungs-VOD siehe „Phase 2b · Runde 1“.
 - 11.11.: Phase 2a implementiert mit Tests: unveränderlicher Originalimport, Tonspurauswahl,
   tatsächliche PTS-/VFR-Prüfung, auf Quellzeit 0 normalisiertes Audio mit Verzögerungsausgleich;
   lokale Whisper-Wortzeiten mit Hash-/Parameter-Cache und Laufzeitmessung; EBU-R128 + akustische
@@ -101,10 +146,19 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 - Pausen sind akustische Stille unter −35 dB für mindestens 500 ms, keine verlässliche Sprachaktivitäts-
   oder Sprechererkennung. Spielton/Musik können Pausen verdecken. Chat-Auswertung ist optional und noch nicht implementiert.
 - Wortzeiten und Textqualität werden hier strukturell geprüft; die redaktionelle Eignung bewertet Phase 2b/2c.
+- Ranking Runde 1 beruht nur auf Transkript und Lautheit. Pointen, die nur im Bild passieren, sind
+  `null` oder als unsicher markiert. Sprecher (Spielfigur oder Streamer) sind nicht getrennt.
+- Die Belegprüfung stellt nur fest, dass Zitate wörtlich im Transkript stehen. Ob die Deutung stimmt,
+  prüft sie nicht. Dass „Vielfalt“ beachtet wurde, steht nur als Hinweis im Ergebnis und wird nicht maschinell erzwungen.
+- Ohne `PYTHONIOENCODING=utf-8` zeigt die Windows-Konsole Umlaute in Fehlermeldungen als `?`; die Dateien sind korrekt UTF-8.
 
 ## Nächster Schritt
 
-- **Phase 2a ist fertig.** Der Stand bleibt auf `phase-2-momentsuche`; kein Merge nach `main` in dieser Sitzung.
+- **Phase 2b Runde 1 ist fertig** und auf `phase-2b-runde1` gepusht. Der Merge nach `main` steht noch aus
+  und braucht ein OK des Nutzers.
+- **Danach (eigener Auftrag):** Runde 2 mit `prompts/beispiele_v1.md` aus Nutzerannotation und bewerteten
+  Vergleichsclips (D-16). Sie läuft auf neuer Prompt-/Entwurfsversion und überschreibt Runde 1 nicht.
+  Anschließend Phase 2c: `ttclip preview` und `ttclip blind` für die Top 5 beider Runden.
 - **Nutzer:** zwei Test-VODs bis Phase 5 zurückhalten und vorher weder ansehen noch auswerten.
 - **Nutzer, darf später kommen (D-17):**
   - Fünf Highlights liegen als lokale JSON-Rohfassung vor (siehe Nutzerreferenz); ungefähre Zeiten sind gekennzeichnet.
@@ -112,8 +166,6 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
   - Danach Crayo-Top-5 in `crayo-bewertung.csv`. Beides muss bis Phase 2c fertig sein.
   - Die zwei Test-VODs werden erst in Phase 5 gebraucht.
 - **Nutzer, nebenbei:** den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
-- **Nach eigenem Auftrag für Phase 2b:** Runde 1 in frischem Kontext ausschließlich mit Fenstern und Rubrik,
-  ohne Zugriff auf die Nutzerannotation, ihre Titel oder Beispiele. Zunächst ohne API. Kein Ranking in dieser Sitzung.
 
 ## Offene Entscheidungen (Top 5)
 
@@ -121,7 +173,7 @@ D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die Transkription · D
 
 ## Blocker
 
-- Keine technischen Blocker für Phase 2a. D-10 kann anhand der gemessenen 37,79 min pro Quellstunde bewertet werden.
+- Keine technischen Blocker für Phase 2a und 2b Runde 1. D-10 kann anhand der gemessenen 37,79 min pro Quellstunde bewertet werden.
 - Nutzerannotation liegt als vorläufige Rohfassung vor; Crayo-Bewertung fehlt weiterhin für Phase 2c.
   Die zwei zurückgehaltenen Test-VODs werden erst in Phase 5 benötigt.
 
