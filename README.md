@@ -13,7 +13,7 @@ Lokale Windows-App: aus freigegebenen GTA-RP-Streamaufnahmen begründete Clipvor
 | [docs/REVIEW-2026-11-11.md](docs/REVIEW-2026-11-11.md) | Prüfung des Gesamtbauplans v1 |
 | [docs/archiv/](docs/archiv/) | Gesamtbauplan v1 und Stream-Clipping-Bauplan (historisch) |
 | [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) | Regeln für KI-Agenten |
-| [prompts/](prompts/) | Startprompts für ChatGPT und Coding-Agenten |
+| [prompts/](prompts/) | Startprompts für ChatGPT und Coding-Agenten, Phase-1-Anleitung für ChatGPT |
 | [templates/](templates/) | Annotation, Bewertung, Freigabe, Übergabe |
 
 ## Mit ChatGPT und Claude arbeiten
