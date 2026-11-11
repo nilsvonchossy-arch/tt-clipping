@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 from ttclip import __version__
 from ttclip.config import ConfigError, load_config
 from ttclip.doctor import format_report, has_failures, run_doctor
+from ttclip.pipeline import PipelineError
 from ttclip.probe import ProbeError, probe_file
 from ttclip.tools import find_tool
 
@@ -42,6 +44,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_probe = sub.add_parser("probe", help="Metadaten einer Video-Datei als JSON ausgeben")
     p_probe.add_argument("datei", type=Path, help="MP4/MKV/MOV-Datei")
+    p_ingest = sub.add_parser("ingest", help="Original registrieren und 16-kHz-Mono-Audio extrahieren")
+    p_ingest.add_argument("datei", type=Path)
+    p_ingest.add_argument("--audio-track", type=int, default=0, help="Tonspur ab 0 (Standard: 0)")
+    p_ingest.add_argument("--creator")
+    p_ingest.add_argument("--origin-url")
+    p_transcribe = sub.add_parser("transcribe", help="Lokal mit faster-whisper transkribieren")
+    p_transcribe.add_argument("source_id")
+    p_transcribe.add_argument("--model", choices=("small", "medium"), default="small")
+    p_transcribe.add_argument("--cpu-threads", type=int, default=4)
+    p_transcribe.add_argument("--force", action="store_true", help="Neue Version statt Cache")
+    p_signals = sub.add_parser("signals", help="Lautheitsverlauf und akustische Pausen erfassen")
+    p_signals.add_argument("source_id")
+    p_windows = sub.add_parser("windows", help="90-s-Transkriptfenster mit 15-s-Überlappung schreiben")
+    p_windows.add_argument("source_id")
+    p_windows.add_argument("--transcript-version")
+    p_windows.add_argument("--signals-version")
     return parser
 
 
@@ -68,6 +86,46 @@ def cmd_probe(args, config) -> int:
     return EXIT_OK
 
 
+def cmd_pipeline(args, config) -> int:
+    try:
+        if args.command in ("ingest", "signals"):
+            ffmpeg = find_tool("ffmpeg", config.ffmpeg)
+            if not ffmpeg:
+                raise PipelineError("ffmpeg nicht gefunden; `ttclip doctor` ausführen.")
+        if args.command == "ingest":
+            from ttclip.ingest import ingest
+            ffprobe = find_tool("ffprobe", config.ffprobe)
+            if not ffprobe:
+                raise PipelineError("ffprobe nicht gefunden; `ttclip doctor` ausführen.")
+            result = ingest(args.datei, config.data_root, ffmpeg, ffprobe,
+                            audio_track=args.audio_track, creator=args.creator, origin_url=args.origin_url)
+        elif args.command == "transcribe":
+            from ttclip.transcribe import transcribe
+            if args.cpu_threads < 1:
+                raise PipelineError("--cpu-threads muss mindestens 1 sein.")
+            last_report = [-1]
+            def report(end, duration):
+                percent = min(100, end * 100 // duration)
+                if percent // 5 > last_report[0]:
+                    print(f"Transkription: {percent}% ({end} / {duration} ms)", file=sys.stderr, flush=True)
+                    last_report[0] = percent // 5
+            result = transcribe(config.data_root, args.source_id, model=args.model, force=args.force,
+                                cpu_threads=args.cpu_threads, progress=report)
+        elif args.command == "signals":
+            from ttclip.signals import signals
+            result = signals(config.data_root, args.source_id, ffmpeg)
+        else:
+            from ttclip.windows import windows
+            result = windows(config.data_root, args.source_id, transcript_version=args.transcript_version,
+                             signals_version=args.signals_version)
+    except (PipelineError, ProbeError, OSError, ValueError, RuntimeError, KeyError, TypeError,
+            subprocess.SubprocessError) as exc:
+        print(f"Fehler: {exc}", file=sys.stderr)
+        return EXIT_FAIL
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return EXIT_OK
+
+
 def main(argv: list[str] | None = None) -> int:
     _configure_output()
     args = build_parser().parse_args(argv)
@@ -76,5 +134,6 @@ def main(argv: list[str] | None = None) -> int:
     except ConfigError as exc:
         print(f"Fehler in der Konfiguration: {exc}", file=sys.stderr)
         return EXIT_USAGE
-    commands = {"doctor": cmd_doctor, "probe": cmd_probe}
+    commands = {"doctor": cmd_doctor, "probe": cmd_probe,
+                **{name: cmd_pipeline for name in ("ingest", "transcribe", "signals", "windows")}}
     return commands[args.command](args, config)

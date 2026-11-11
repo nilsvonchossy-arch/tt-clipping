@@ -4,7 +4,7 @@ Kandidaten, die Arbeit sparen oder Qualität bringen können, sortiert nach Phas
 
 **Status:** Idee · vorgeschlagen · eingeplant · getestet · im Einsatz · verworfen
 
-Stand 11.11.2026. Nichts davon ist mit deinem Material getestet. Preise und Bedingungen werden vor einer Nutzung neu geprüft und mit Datum notiert.
+Stand 11.11.2026. Tests mit deinem Material und Freigaben stehen beim jeweiligen Werkzeug. Preise und Bedingungen werden vor einer Nutzung neu geprüft und mit Datum notiert.
 
 ## Phase 1 · Material und Vergleich
 
@@ -20,7 +20,7 @@ Stand 11.11.2026. Nichts davon ist mit deinem Material getestet. Preise und Bedi
 
 | Werkzeug | Wofür / was es spart | Kosten | Daten und Rechte | Status |
 |---|---|---|---|---|
-| **faster-whisper** | Lokale Transkription mit Wortzeiten | kostenlos | lokal | eingeplant |
+| **faster-whisper** | Lokale Transkription mit Wortzeiten | kostenlos (Open Source, MIT; 11.11.2026 geprüft) | lokal; keine Audiodaten hochgeladen | im Einsatz: Nutzer hat Paketinstallation und `small`-Download am 11.11.2026 separat freigegeben; Laufzeitmessung in PROJECT_STATE.md |
 | **WhisperX** (mit pyannote) | Genauere Wortzeiten plus **Sprechertrennung**, falls die Kontext-Erkennung nicht reicht | kostenlos; pyannote braucht ein Hugging-Face-Konto und das Akzeptieren der Modellbedingungen | lokal | Idee, erst wenn die Auswertung es verlangt |
 | **API-Transkription** (z. B. OpenAI, Deepgram, AssemblyAI) | Spart Stunden CPU-Zeit, falls lokal zu langsam (D-10) | pro Audiominute, vorher prüfen | Audio verlässt den Rechner; die Freigabe muss das abdecken | Idee, nach der Laufzeitmessung |
 | **Mac mini M2** mit whisper.cpp oder MLX | Schnellere lokale Transkription ohne Cloud | vorhanden | lokal | Idee (D-10) |
@@ -61,6 +61,7 @@ Stand 11.11.2026. Nichts davon ist mit deinem Material getestet. Preise und Bedi
 
 ## Quellen
 
+- [faster-whisper (Projekt, MIT-Lizenz und CPU/int8-Aufruf)](https://github.com/SYSTRAN/faster-whisper), [Modell small (MIT, Dateigrößen und Revisionen)](https://huggingface.co/Systran/faster-whisper-small/tree/main): geprüft am 11.11.2026; relevante Modelllade- und Transkriptionspfade vor Einsatz gelesen.
 - [Higgsfield-Funktionsübersicht (Anbieter)](https://geo.higgsfield.ai/higgsfield-ai-features-guide), [Review mit Preisen](https://fluxnote.io/guides/higgsfield-ai-review), [Review](https://hackceleration.com/labs/review/higgsfield): abgerufen am 11.11.2026, teils Werbetext des Anbieters
 - TwitchDownloader (Projekt lay295/TwitchDownloader, [Übersicht](https://awesome.ecosyste.ms/projects/github.com%2Flay295%2FTwitchDownloader)): Chat-Export als JSON, MIT-Lizenz, abgerufen am 11.11.2026
 - Weitere Einträge stammen aus der Recherche im Stream-Clipping-Bauplan vom 10.11. ([archiv](archiv/2026-11-10_Stream-Clipping-Bauplan.md), Abschnitt 4) und aus dem Gesamtbauplan v1
