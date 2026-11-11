@@ -1,0 +1,27 @@
+# Vorlage für die lokale Konfiguration.
+# Kopieren nach ttclip.toml (liegt nicht in Git) und Pfade anpassen:
+#   Copy-Item ttclip.example.toml ttclip.toml
+# Ohne ttclip.toml gelten die Standardwerte aus den Kommentaren.
+
+[pfade]
+# Arbeitsdaten: Originale, Transkripte, Läufe, Exporte. Nicht in OneDrive/Dropbox legen.
+# Standard: <Benutzerordner>\TTClipping-Daten
+daten = 'C:\Users\nilsv\TTClipping-Daten'
+
+# Ein- und Ausgang über Dropbox (optional; Zeile löschen, wenn nicht genutzt)
+inbox = 'C:\Users\nilsv\Dropbox\TT-Clipping\inbox'
+exports = 'C:\Users\nilsv\Dropbox\TT-Clipping\exports'
+
+[pruefung]
+# Unter diesem freien Speicher (GB) im Datenordner warnt "ttclip doctor".
+min_frei_gb = 50
+
+[werkzeuge]
+# Nur setzen, wenn ffmpeg/ffprobe nicht im PATH liegen.
+# ffmpeg = 'C:\Pfad\zu\ffmpeg.exe'
+# ffprobe = 'C:\Pfad\zu\ffprobe.exe'
+
+# [kosten]
+# Wird ab Phase 2b genutzt. Ohne Limits sind kostenpflichtige API-Aufrufe gesperrt (D-09).
+# limit_pro_lauf_eur = 1.0
+# limit_pro_monat_eur = 20.0

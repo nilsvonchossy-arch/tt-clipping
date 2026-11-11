@@ -14,7 +14,7 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 | D-08 | Externes Tool | festgelegt (v2) | Crayo und/oder OpusClip als Vergleich in Phase 1, von Hand. Als Finder zulässig, wenn es besser ist | D07 |
 | D-09 | Budget | **offen** | Limit pro Lauf, pro Monat und für den Pilot gesamt. v1 nannte 100–150 € als Diskussionsrahmen | D11 |
 | D-10 | Rechner für die Transkription | **offen** | Windows-Laptop als Standard. Mac mini M2 oder API-Transkription, falls die gemessene Laufzeit in Phase 2 zu lang ist | 01 §6 |
-| D-11 | API-Anbieter für `clip rank` | **offen** | Anthropic oder OpenAI. Erst in Phase 2b nötig; vorher Ranking über das vorhandene Abo | 07 |
+| D-11 | API-Anbieter für `ttclip rank` | **offen** | Anthropic oder OpenAI. Erst in Phase 2b nötig; vorher Ranking über das vorhandene Abo | 07 |
 | D-12 | iPad-Zugang | **offen** | Tailscale oder nur Desktop. Erst in Phase 4 nötig | 01 §6, 05 §4 |
 | D-13 | Keine Clip-Quote | festgelegt | Keine Mindestanzahl Clips pro VOD; schwache Szenen werden nicht ausgegeben | D09 |
 | D-14 | Nachvollziehbarkeit | festgelegt | Jede Prompt-, Modell-, Regel- und Schnittversion wird gespeichert | D10 |
@@ -25,3 +25,5 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 | Datum | Eintrag |
 |---|---|
 | 11.11.2026 | Gesamtbauplan v1 geprüft (siehe [REVIEW-2026-11-11.md](REVIEW-2026-11-11.md)). Der Nutzer beauftragt die Überarbeitung zu einem für ihn realisierbaren Plan und das Anlegen von Repo und Ablage. Daraus entstehen Bauplan v2 sowie D-04 bis D-08 als „festgelegt (v2)“. Der Nutzer kann jede dieser Festlegungen mit einem neuen Eintrag ändern. |
+| 11.11.2026 | Der Befehl heißt `ttclip` statt `clip`, die Konfiguration `ttclip.toml`. Grund: Windows bringt `C:\Windows\System32\clip.exe` (Zwischenablage) mit. Ein versehentlich gestartetes `clip` würde dort auf Eingabe warten. Das Paket heißt `ttclip`, das Projekt `tt-clipping`. |
+| 11.11.2026 | Phase 0 nutzt nur die Python-Standardbibliothek (argparse, tomllib), ohne CLI-Framework. Weniger Abhängigkeiten; ein Framework kann später kommen, wenn die Befehle wachsen. |
