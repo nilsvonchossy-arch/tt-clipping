@@ -27,6 +27,7 @@ TT Clipping ist eine lokale Windows-App. Sie erstellt aus freigegebenen GTA-RP-V
 - Zum Sitzungsende `PROJECT_STATE.md` aktualisieren (Erledigt mit Beleg, Nächster Schritt, Blocker), committen und pushen.
 - Prüfungen ehrlich melden als bestanden, fehlgeschlagen oder nicht ausgeführt. „Sollte funktionieren“ ist kein Beleg. Gerenderte Videos werden angesehen (Kontaktbogen oder Frames), nicht nur auf Existenz geprüft.
 - Befehle, die funktionieren, ins README eintragen.
+- **Externe Werkzeuge rechtzeitig vorschlagen** (BAUPLAN §14, D-18): Zu Beginn jeder Phase `docs/WERKZEUGE.md` prüfen und passende Kandidaten nennen, bevor selbst gebaut wird. Ebenso, sobald eine Aufgabe zäh wird. Ohne OK des Nutzers keine Anmeldung, kein Kauf, keine Installation, kein Upload.
 
 ## Technik
 

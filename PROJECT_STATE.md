@@ -28,6 +28,7 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
   - Tests unter `tests/` mit synthetischen Medien: Umlaut- und Leerzeichenpfade, MKV mit zwei Tonspuren, variable Bildrate, abgeschnittene MP4. Die Tests berühren den echten Benutzerordner nicht.
 - Der Befehl heißt `ttclip`, weil Windows schon `clip.exe` hat (DECISIONS-Protokoll).
 - 11.11.: Große Aufnahmen bleiben lokal, weil der Dropbox-Speicher nicht reicht. Neuer Standard-Eingang `C:\Users\nilsv\TTClipping-Daten\inbox` (von `ttclip doctor` angelegt). Dropbox nur noch optional für fertige Clips. 48 Tests grün.
+- 11.11.: Regel für Werkzeugvorschläge (D-18, BAUPLAN §14) und [docs/WERKZEUGE.md](docs/WERKZEUGE.md) mit Kandidaten pro Phase, darunter Higgsfield (Idee, Phase 3) und TwitchDownloader (Chat-Log, Phase 1).
 
 ## Bekannte Grenzen
 

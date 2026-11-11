@@ -9,6 +9,7 @@ Lokale Windows-App: aus freigegebenen GTA-RP-Streamaufnahmen begründete Clipvor
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Wo wir stehen, nächster Schritt, Blocker |
 | [docs/BAUPLAN.md](docs/BAUPLAN.md) | Gültiger Plan (v2) mit Phasen und Gates |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Entscheidungen und offene Fragen |
+| [docs/WERKZEUGE.md](docs/WERKZEUGE.md) | Externe Werkzeuge pro Phase, die Arbeit sparen können |
 | [docs/REVIEW-2026-11-11.md](docs/REVIEW-2026-11-11.md) | Prüfung des Gesamtbauplans v1 |
 | [docs/archiv/](docs/archiv/) | Gesamtbauplan v1 und Stream-Clipping-Bauplan (historisch) |
 | [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) | Regeln für KI-Agenten |

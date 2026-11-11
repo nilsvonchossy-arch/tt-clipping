@@ -21,6 +21,7 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 | D-15 | Zweite Nische | festgelegt | Erst nach bestandenem Pilot. Bis dahin sind Profile nur Konfigurationsdateien | D01, D12 |
 | D-16 | Crayo als Beispielquelle | festgelegt (11.11., Nutzer) | Crayo-Vorschläge zum Kalibrierungs-VOD werden von dir bewertet. Postbare werden zu Positiv-, verworfene zu Negativbeispielen für den Highlight-Prompt (Runde 2 in Phase 2b). Crayo ist kein Maßstab für „gut“, nachgeahmt wird nicht | – |
 | D-17 | Zeitpunkt der Annotation | festgelegt (11.11.) | Phase 2 startet schon mit Freigabe und Kalibrierungs-VOD. Annotation und Crayo-Bewertung müssen erst bis Phase 2c fertig sein und werden vor dem Ansehen von Vorschlägen erstellt. Test-VODs erst bis Phase 5 | 06 §2 |
+| D-18 | Externe Werkzeuge | festgelegt (11.11., Nutzer) | Agenten schlagen rechtzeitig externe Anwendungen vor, die Arbeit sparen: zu Beginn jeder Phase und sobald etwas zäh wird (BAUPLAN §14, Liste in WERKZEUGE.md). Der Nutzer entscheidet über jeden Einsatz | 07 §9 |
 
 ## Protokoll
 
@@ -31,3 +32,4 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 | 11.11.2026 | Phase 0 nutzt nur die Python-Standardbibliothek (argparse, tomllib), ohne CLI-Framework. Weniger Abhängigkeiten; ein Framework kann später kommen, wenn die Befehle wachsen. |
 | 11.11.2026 | Idee des Nutzers: Die KI soll von Crayo lernen. Umgesetzt als D-16 (bewertete Beispiele, zwei Runden ohne und mit Beispielen) und D-17 (Annotation darf später kommen, aber vor dem Ansehen von Vorschlägen). Die Rollen aus v1 sind in BAUPLAN §2 den Phasen zugeordnet; einen eigenen Schritt „Chats bauen“ gibt es nicht. Neue Vorlage `templates/crayo-bewertung.csv`. |
 | 11.11.2026 | Der Dropbox-Speicher des Nutzers reicht nicht für große Aufnahmen. Der Eingang ist jetzt lokal (`TTClipping-Daten\inbox`, Standard in `ttclip.toml`), D-07 ist angepasst. Dropbox bleibt optional für fertige Clips. Der leere Ordner `Dropbox\TT-Clipping\inbox` wurde entfernt. |
+| 11.11.2026 | Wunsch des Nutzers: externe Werkzeuge (z. B. Higgsfield) rechtzeitig vorschlagen. Umgesetzt als D-18, BAUPLAN §14 und `docs/WERKZEUGE.md` mit Kandidaten pro Phase. Higgsfield ist dort als „Idee, frühestens Phase 3“ bewertet (Cover, Hook, Upscaling; KI-Kennzeichnung nötig). |

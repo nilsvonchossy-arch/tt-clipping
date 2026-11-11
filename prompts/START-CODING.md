@@ -9,6 +9,9 @@ Lies AGENTS.md und PROJECT_STATE.md. Prüfe git pull, git status und den Branch.
 Arbeite nur an Phase [N] aus docs/BAUPLAN.md, auf Branch phase-[N]-[kurzname].
 Zusatz: [optional, z. B. Übergabe aus ChatGPT übernehmen: <Datei/Text>]
 
+Nenne zuerst, welche externen Werkzeuge aus docs/WERKZEUGE.md für diese Phase
+Arbeit sparen könnten (BAUPLAN §14), und warte bei Kosten oder Uploads auf mein OK.
+
 Führe die Gate-Prüfungen der Phase aus und melde jede als bestanden,
 fehlgeschlagen oder nicht ausgeführt. Trag funktionierende Befehle ins README ein.
 Aktualisiere PROJECT_STATE.md, committe und pushe. Nenne den nächsten Befehl

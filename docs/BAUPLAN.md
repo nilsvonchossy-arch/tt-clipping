@@ -336,3 +336,24 @@ Bei einigen Stunden pro Woche ergibt das grob 3–6 Wochen bis zur Pilotabnahme.
 ## 13. Offene Entscheidungen
 
 Siehe [DECISIONS.md](DECISIONS.md). Vor bzw. in Phase 1 wichtig: **D-01** Material, **D-02** Geschäftsmodell, **D-09** Budget. Danach: **D-10** Rechner für die Transkription, **D-11** API-Anbieter, **D-12** iPad-Zugang.
+
+## 14. Externe Werkzeuge rechtzeitig vorschlagen
+
+Wunsch des Nutzers (D-18): Wenn eine externe Anwendung Arbeit spart, Qualität bringt oder ein Problem schneller löst, kommt der Vorschlag **bevor** selbst gebaut oder lange von Hand gearbeitet wird. Die Kandidaten stehen in [WERKZEUGE.md](WERKZEUGE.md), sortiert nach Phase.
+
+**Wann vorgeschlagen wird:**
+
+1. **Zu Beginn jeder Phase.** Der Coding-Agent liest `WERKZEUGE.md` für die Phase und nennt passende Kandidaten in seiner ersten Antwort, auch wenn er keinen empfiehlt.
+2. **Sobald etwas zäh wird.** Etwa wenn die Nacharbeit über 3 Minuten pro Clip liegt, die Rechenzeit stört, eine Aufgabe mehr als eine Sitzung braucht oder ein Werkzeug es nachweislich besser kann.
+3. **Wenn du ein Werkzeug nennst** (z. B. Higgsfield). Es wird bewertet und mit Status in `WERKZEUGE.md` eingetragen.
+
+**Wie ein Vorschlag aussieht** (kurz, eine Tabelle oder fünf Zeilen):
+
+- was es übernimmt und was es grob spart
+- Kosten, mit Datum der Preisprüfung
+- was den Rechner verlässt und ob die Freigabe des Creators das abdeckt
+- Lizenz, bei Open Source auch: Code vor dem Ausführen lesen
+- ein kleiner Test von höchstens 30 Minuten
+- die Alternative ohne das Werkzeug
+
+**Wer entscheidet:** du. Ohne dein OK gibt es keine Anmeldung, keinen Kauf, keine Installation, keinen Upload und keine Kontoverbindung. Wird ein Werkzeug eingesetzt, kommt ein Eintrag in `DECISIONS.md`, und sein Status in `WERKZEUGE.md` wird aktualisiert. Der Grundsatz aus v1 gilt weiter: Erreicht ein externes Werkzeug das Ziel günstiger als der Eigenbau, ist es die richtige Wahl.

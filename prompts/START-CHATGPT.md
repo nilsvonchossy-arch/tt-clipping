@@ -27,3 +27,4 @@ geändert werden sollte, und welche Entscheidung nur ich treffen kann.
 - Eine offene Entscheidung (D-xx) mit Optionen, Folgen und Empfehlung vorbereiten
 - Ein Phasenergebnis gegen das Gate in `docs/BAUPLAN.md` prüfen
 - Recherche, etwa aktuelle Plattformregeln oder Preise externer Tools, mit Quellen und Abrufdatum
+- Werkzeugrecherche für die nächste Phase: neue Kandidaten oder Updates für `docs/WERKZEUGE.md` als Übergabe (Format nach BAUPLAN §14)
