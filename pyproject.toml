@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Lokale Clipping-App: freigegebene GTA-RP-VODs zu geprüften 9:16-Clips (Pilot)"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "faster-whisper>=1.2.1",
+    "numpy>=2.5.4",
+]
 
 [project.scripts]
 ttclip = "ttclip.cli:main"

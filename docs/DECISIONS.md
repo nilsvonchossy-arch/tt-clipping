@@ -27,6 +27,7 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 
 | Datum | Eintrag |
 |---|---|
+| 11.11.2026 | Phase 2a: Nutzer genehmigt faster-whisper samt Paketabhängigkeiten und separat das Modell `small` (Systran/faster-whisper-small, MIT, rund 486 MB). Installation über `uv add faster-whisper`, Modellcache lokal in `TTClipping-Daten\modelle`. CPU/int8 und Sprache de wie D-06. Die Befehle laden keine Modelle automatisch nach. Die lokale PCM-Eingabe umgeht die inkompatible Dateidecoder-Kombination faster-whisper 1.2.1/PyAV 19 ohne zusätzliche Downloads. D-10 bleibt bis zur Bewertung der Laufzeit offen. |
 | 11.11.2026 | Gesamtbauplan v1 geprüft (siehe [REVIEW-2026-11-11.md](REVIEW-2026-11-11.md)). Der Nutzer beauftragt die Überarbeitung zu einem für ihn realisierbaren Plan und das Anlegen von Repo und Ablage. Daraus entstehen Bauplan v2 sowie D-04 bis D-08 als „festgelegt (v2)“. Der Nutzer kann jede dieser Festlegungen mit einem neuen Eintrag ändern. |
 | 11.11.2026 | Der Befehl heißt `ttclip` statt `clip`, die Konfiguration `ttclip.toml`. Grund: Windows bringt `C:\Windows\System32\clip.exe` (Zwischenablage) mit. Ein versehentlich gestartetes `clip` würde dort auf Eingabe warten. Das Paket heißt `ttclip`, das Projekt `tt-clipping`. |
 | 11.11.2026 | Phase 0 nutzt nur die Python-Standardbibliothek (argparse, tomllib), ohne CLI-Framework. Weniger Abhängigkeiten; ein Framework kann später kommen, wenn die Befehle wachsen. |
