@@ -20,9 +20,10 @@ def test_doctor_gruen_und_legt_ordner_an(tmp_path):
     cfg = _cfg(tmp_path, min_free_gb=0)
     checks = run_doctor(cfg, cwd=tmp_path)
     assert not has_failures(checks), format_report(checks, "test")
-    for sub in ("quellen", "laeufe", "exporte", "referenz"):
+    for sub in ("inbox", "quellen", "laeufe", "exporte", "referenz"):
         assert (cfg.data_root / sub).is_dir()
     named = _by_name(checks)
+    assert named["Inbox"].status == OK
     assert named["ffmpeg"].status == OK
     assert named["Encoder"].status == OK
     assert named["Filter"].status == OK
@@ -65,13 +66,29 @@ def test_fehler_bei_fehlendem_ffmpeg(tmp_path):
     assert "Encoder" not in named
 
 
-def test_dropbox_ordner(tmp_path):
-    inbox = tmp_path / "inbox"
+def test_inbox_standard_ist_lokal_im_datenordner(tmp_path):
+    cfg = _cfg(tmp_path)
+    assert cfg.inbox == cfg.data_root / "inbox"  # folgt dem Datenordner
+    named = _by_name(run_doctor(cfg, cwd=tmp_path))
+    assert named["Inbox"].status == OK
+    assert named["Exports"].status == "info"
+
+
+def test_eigene_inbox_und_fehlender_exports_ordner(tmp_path):
+    inbox = tmp_path / "Aufnahmen"
     inbox.mkdir()
-    cfg = _cfg(tmp_path, inbox=inbox, exports=tmp_path / "fehlt")
+    cfg = _cfg(tmp_path, inbox_path=inbox, exports=tmp_path / "fehlt")
     named = _by_name(run_doctor(cfg, cwd=tmp_path))
     assert named["Inbox"].status == OK
     assert named["Exports"].status == WARN
+
+
+def test_warnt_bei_inbox_in_dropbox(tmp_path):
+    inbox = tmp_path / "Dropbox" / "inbox"
+    inbox.mkdir(parents=True)
+    named = _by_name(run_doctor(_cfg(tmp_path, inbox_path=inbox), cwd=tmp_path))
+    assert named["Inbox"].status == WARN
+    assert "Sync-Ordner" in named["Inbox"].detail
 
 
 def test_bericht_ist_cp1252_tauglich(tmp_path):

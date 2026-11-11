@@ -9,7 +9,8 @@ def test_standardwerte_ohne_datei(tmp_path):
     cfg = load_config()
     assert cfg.source is None
     assert cfg.data_root == tmp_path / "home" / "TTClipping-Daten"
-    assert cfg.inbox is None and cfg.exports is None
+    assert cfg.inbox == cfg.data_root / "inbox"
+    assert cfg.exports is None
     assert cfg.min_free_gb == 50.0
     assert set(cfg.data_subdirs) == set(DATA_SUBDIRS)
 
@@ -61,4 +62,5 @@ def test_beispielkonfiguration_ist_gueltig():
     example = Path(__file__).resolve().parents[1] / "ttclip.example.toml"
     cfg = load_config(example)
     assert cfg.data_root.name == "TTClipping-Daten"
+    assert cfg.inbox == cfg.data_root / "inbox"  # große Aufnahmen bleiben lokal
     assert cfg.min_free_gb == 50.0

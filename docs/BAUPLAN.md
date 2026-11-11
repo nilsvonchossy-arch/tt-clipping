@@ -89,18 +89,22 @@ Ist die CPU-Transkription in Phase 2 zu langsam, gibt es zwei Alternativen: den 
 
 ```text
 C:\Users\nilsv\Code\tt-clipping\      Git-Repo: Code, Doku, kleine synthetische Testdateien → privat auf GitHub
-C:\Users\nilsv\TTClipping-Daten\      Arbeitsdaten, nie in Git, nicht synchronisiert
+C:\Users\nilsv\TTClipping-Daten\      Arbeitsdaten, nie in Git, nicht synchronisiert (lokal auf C:)
+  inbox\                             Neue Aufnahmen hier ablegen (große VODs bleiben lokal)
   quellen\<source_id>\               Original (unverändert), source.json, Audio, Transkript, Signale
   laeufe\<run_id>\                   Kandidaten, Vorschauen, Logs, CostLog
   exporte\<clip_id>\                 MP4, SRT, caption.txt, manifest.json
+  referenz\                          Deine ausgefüllten annotation.csv und crayo-bewertung.csv
 C:\Users\nilsv\Dropbox\TT-Clipping\
-  inbox\                             Creator lädt VODs per Dropbox-Dateianfrage hoch
-  exports\                           Fertige Clips fürs Handy
+  exports\                           Optional: Kopie fertiger Clips fürs Handy (klein, grob 10–60 MB pro Clip)
 ```
 
-- `ttclip doctor` legt den Datenordner an. Die Pfade stehen in `ttclip.toml`; die Datei ist nicht in Git, die Vorlage `ttclip.example.toml` schon.
-- Eine Stunde Video mit 10 Mbit/s belegt etwa 4,5 GB. Für den Pilot 50 GB frei halten.
-- Dropbox ist nur Ein- und Ausgang und nur sinnvoll, wenn der Speicherplatz reicht. Sonst schickt der Creator die Datei über einen anderen Dienst, und `ttclip ingest` liest sie von einem beliebigen Pfad.
+- `ttclip doctor` legt den Datenordner samt `inbox` an. Die Pfade stehen in `ttclip.toml`; die Datei ist nicht in Git, die Vorlage `ttclip.example.toml` schon.
+- Eine Stunde Video mit 10 Mbit/s belegt etwa 4,5 GB. Für den Pilot 50 GB frei halten; auf C: sind 148 GB frei.
+- **Große Aufnahmen kommen nie in die Dropbox** (D-07). So gelangen sie in die `inbox`:
+  - **Eigene Aufnahmen:** In OBS unter Einstellungen → Ausgabe → Aufnahmepfad `C:\Users\nilsv\TTClipping-Daten\inbox` eintragen, Format MKV.
+  - **Vom Creator:** Download-Link aus seinem eigenen Cloud-Speicher, ein Transferdienst oder ein USB-Stick bzw. eine externe Festplatte. Eine Dropbox-Dateianfrage scheidet aus, weil hochgeladene Dateien deinen Dropbox-Speicher belegen.
+  - `ttclip ingest` liest auch von jedem anderen Pfad, etwa direkt von einer externen Festplatte.
 
 ## 5. Phasen
 
