@@ -18,7 +18,7 @@ laeufe/
 quellen/
 
 # Lokale Konfiguration und Geheimnisse
-clip.toml
+ttclip.toml
 .env
 .env.*
 !.env.example

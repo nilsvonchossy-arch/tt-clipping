@@ -61,7 +61,7 @@ Vorabcheck vom 10. und 11. November:
 
 | Werkzeug | Ab Phase | Zweck |
 |---|---|---|
-| uv + Python 3.12 | 0 | Projekt, Lockfile, `uv run clip …` |
+| uv + Python 3.12 | 0 | Projekt, Lockfile, `uv run ttclip …` |
 | FFmpeg / ffprobe | 0 | Metadaten, Schnitt, Layout, Untertitel, Lautheit |
 | pytest | 0 | Tests |
 | faster-whisper (CPU, `int8`) | 2 | Transkript mit Wortzeiten |
@@ -85,9 +85,9 @@ C:\Users\nilsv\Dropbox\TT-Clipping\
   exports\                           Fertige Clips fürs Handy
 ```
 
-- `clip doctor` legt den Datenordner an. Die Pfade stehen in `clip.toml`; die Datei ist nicht in Git, die Vorlage `clip.example.toml` schon.
+- `ttclip doctor` legt den Datenordner an. Die Pfade stehen in `ttclip.toml`; die Datei ist nicht in Git, die Vorlage `ttclip.example.toml` schon.
 - Eine Stunde Video mit 10 Mbit/s belegt etwa 4,5 GB. Für den Pilot 50 GB frei halten.
-- Dropbox ist nur Ein- und Ausgang und nur sinnvoll, wenn der Speicherplatz reicht. Sonst schickt der Creator die Datei über einen anderen Dienst, und `clip ingest` liest sie von einem beliebigen Pfad.
+- Dropbox ist nur Ein- und Ausgang und nur sinnvoll, wenn der Speicherplatz reicht. Sonst schickt der Creator die Datei über einen anderen Dienst, und `ttclip ingest` liest sie von einem beliebigen Pfad.
 
 ## 5. Phasen
 
@@ -97,12 +97,12 @@ Jede Phase endet mit einem Gate, erst danach beginnt die nächste. Die Aufwände
 
 *1 Sitzung des Coding-Agents, etwa 30 Minuten von dir*
 
-- uv installieren, Python 3.12 über uv, `pyproject.toml`, `uv.lock`, Paket `clip` mit Kommandozeile. Die Installation läuft per WinGet in einer eigenen PowerShell.
-- `clip doctor` prüft Python, FFmpeg/ffprobe (inklusive libx264 und libass), freien Speicher, Datenordner und Konfiguration. Fehlende Ordner legt es an.
-- `clip probe <datei>` gibt Dauer, Streams, Bildrate mit Hinweis auf variable Bildrate und Audiospuren als JSON aus.
+- uv installieren, Python 3.12 über uv, `pyproject.toml`, `uv.lock`, Paket `ttclip` mit Kommandozeile. Die Installation läuft per WinGet in einer eigenen PowerShell.
+- `ttclip doctor` prüft Python, FFmpeg/ffprobe (inklusive libx264 und libass), freien Speicher, Datenordner und Konfiguration. Fehlende Ordner legt es an.
+- `ttclip probe <datei>` gibt Dauer, Streams, Bildrate mit Hinweis auf variable Bildrate und Audiospuren als JSON aus.
 - Die Tests laufen mit einer synthetischen Datei, die FFmpeg erzeugt (`testsrc2` plus Sinuston), mit Leerzeichen und Umlaut im Pfad.
 
-**Gate:** `uv sync --locked`, `uv run clip doctor` und `uv run pytest` laufen grün. Die Befehle stehen im README.
+**Gate:** `uv sync --locked`, `uv run ttclip doctor` und `uv run pytest` laufen grün. Die Befehle stehen im README.
 
 ### Phase 1 · Material und Referenz
 
@@ -123,21 +123,21 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 
 **2a · Pipeline bis zur Kandidatenliste**
 
-- `clip ingest` registriert das Original (SHA-256, ffprobe-Daten) und extrahiert die gewählte Tonspur als 16-kHz-Mono-WAV.
-- `clip transcribe` nutzt faster-whisper `small`, bei Bedarf im Vergleich `medium`, auf der CPU mit `int8`, Sprache `de`, Wortzeiten und Cache. **Die Laufzeit pro Quellstunde wird gemessen.**
-- `clip signals` erfasst den Lautheitsverlauf (FFmpeg `ebur128`) und Sprechpausen. Optional zählt es aus dem Chat-Log Nachrichten und Emotes pro 10 Sekunden.
-- `clip windows` schreibt Transkriptfenster von etwa 90 Sekunden mit 15 Sekunden Überlappung samt Signalwerten als Textdateien. Die Zeiten werden auf die Originalzeitachse zurückgerechnet.
+- `ttclip ingest` registriert das Original (SHA-256, ffprobe-Daten) und extrahiert die gewählte Tonspur als 16-kHz-Mono-WAV.
+- `ttclip transcribe` nutzt faster-whisper `small`, bei Bedarf im Vergleich `medium`, auf der CPU mit `int8`, Sprache `de`, Wortzeiten und Cache. **Die Laufzeit pro Quellstunde wird gemessen.**
+- `ttclip signals` erfasst den Lautheitsverlauf (FFmpeg `ebur128`) und Sprechpausen. Optional zählt es aus dem Chat-Log Nachrichten und Emotes pro 10 Sekunden.
+- `ttclip windows` schreibt Transkriptfenster von etwa 90 Sekunden mit 15 Sekunden Überlappung samt Signalwerten als Textdateien. Die Zeiten werden auf die Originalzeitachse zurückgerechnet.
 
 **2b · Ranking**
 
 - **Zuerst ohne API.** Der Coding-Agent liest die Fenster mit dem versionierten Prompt `prompts/ranking_v1.md` und schreibt `candidates.json`. Das testet die Idee mit dem vorhandenen Abo und ohne API-Kosten.
-- **Wenn das trägt:** `clip rank` schickt denselben Prompt per API. Die JSON-Antwort wird validiert (IDs, Zeitbereiche, Wertebereiche, Duplikate). Modell, Prompt-Version, Tokens und Kosten landen im CostLog. Fehlt ein Schlüssel oder schlägt der Aufruf fehl, greift eine Baseline aus den Signalen.
+- **Wenn das trägt:** `ttclip rank` schickt denselben Prompt per API. Die JSON-Antwort wird validiert (IDs, Zeitbereiche, Wertebereiche, Duplikate). Modell, Prompt-Version, Tokens und Kosten landen im CostLog. Fehlt ein Schlüssel oder schlägt der Aufruf fehl, greift eine Baseline aus den Signalen.
 - **Sprecher:** Das Modell markiert Sprecherwechsel aus dem Kontext. Eine echte Sprechertrennung, etwa mit pyannote, kommt nur dazu, wenn die Auswertung zeigt, dass falsche Zuordnung die Vorschläge verdirbt.
 
 **2c · Auswertung**
 
-- `clip preview` erzeugt einfache 9:16-Vorschauen (480 × 854, Gameplay mittig) für die Top 5.
-- `clip blind` mischt die eigenen Vorschläge mit denen des externen Tools und vergibt Zufalls-IDs. Du bewertest in [`templates/bewertung.csv`](../templates/bewertung.csv), ohne die Herkunft zu kennen.
+- `ttclip preview` erzeugt einfache 9:16-Vorschauen (480 × 854, Gameplay mittig) für die Top 5.
+- `ttclip blind` mischt die eigenen Vorschläge mit denen des externen Tools und vergibt Zufalls-IDs. Du bewertest in [`templates/bewertung.csv`](../templates/bewertung.csv), ohne die Herkunft zu kennen.
 - Kennzahlen: Precision@5 mit Nenner, Treffer gegen deine Annotation, Laufzeit pro Stufe, Kosten.
 
 **Entscheidung nach Phase 2**, festgehalten in [DECISIONS.md](DECISIONS.md):
@@ -160,7 +160,7 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 - **Untertitel** als ASS über libass: höchstens 2 Zeilen, ein schlichter Stil und einer mit Wortmarkierung. Sie laufen auf der Ausgabezeitachse; kein Cue liegt hinter dem Clipende. Das Rohtranskript bleibt, Korrekturen sind eine neue Fassung.
 - **Ton:** Lautheit normalisieren (`loudnorm`), Limiter, keine Musik hinzufügen.
 - **Grenzen:** Start und Ende rasten an Satz- oder Handlungsgrenzen ein und lassen sich korrigieren.
-- **`clip render`** schreibt in eine temporäre Datei, prüft sie mit ffprobe und benennt sie erst dann um. Das Exportpaket enthält MP4, SRT, `caption.txt` und `manifest.json` (Quelle, Kandidat, EditPlan-Version, Hash).
+- **`ttclip render`** schreibt in eine temporäre Datei, prüft sie mit ffprobe und benennt sie erst dann um. Das Exportpaket enthält MP4, SRT, `caption.txt` und `manifest.json` (Quelle, Kandidat, EditPlan-Version, Hash).
 
 **Gate:** 5 Clips laufen am Handy mit Ton sauber. Die Nacharbeitszeit ist gemessen.
 
@@ -245,9 +245,9 @@ Phase 2 und 3 speichern JSON-Dateien im Datenordner. Phase 4 überführt dieselb
 
 - **Lokal:** Strom, Speicher, Rechenzeit. Die lokale Transkription kostet nichts, ist aber langsam; das misst Phase 2.
 - **Ranking per API:** Das Transkript eines 4-Stunden-Streams umfasst grob einige zehntausend Tokens. Ein reines Text-Ranking pro VOD ist deshalb eher günstig. Kostentreiber sind Bilder und Video an ein Modell; die gibt es nur für Top-Kandidaten, wenn überhaupt.
-- **Abo ist nicht API:** Ein ChatGPT- oder Claude-Abo enthält kein API-Guthaben. Für `clip rank` brauchst du ein API-Konto mit eigenem Ausgabenlimit.
+- **Abo ist nicht API:** Ein ChatGPT- oder Claude-Abo enthält kein API-Guthaben. Für `ttclip rank` brauchst du ein API-Konto mit eigenem Ausgabenlimit.
 - **Externe Tools** (Crayo, OpusClip): Den aktuellen Preis beim Test notieren.
-- Jeder Lauf schreibt in den CostLog. `clip.toml` enthält ein hartes Limit pro Lauf und pro Monat; die Werte legst du in D-09 fest.
+- Jeder Lauf schreibt in den CostLog. `ttclip.toml` enthält ein hartes Limit pro Lauf und pro Monat; die Werte legst du in D-09 fest.
 
 In diesem Plan stehen bewusst keine Anbieterpreise. Sie werden vor dem ersten bezahlten Lauf mit Datum notiert.
 
