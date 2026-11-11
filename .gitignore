@@ -1,0 +1,51 @@
+# Medien und Arbeitsdaten – nie in Git
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.srt
+*.ass
+*.vtt
+data/
+daten/
+exporte/
+exports/
+laeufe/
+quellen/
+
+# Lokale Konfiguration und Geheimnisse
+clip.toml
+.env
+.env.*
+!.env.example
+
+# Datenbanken
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Playwright
+test-results/
+playwright-report/
+
+# System
+Thumbs.db
+desktop.ini
+.DS_Store

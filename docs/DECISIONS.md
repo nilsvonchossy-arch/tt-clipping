@@ -1,0 +1,27 @@
+# Entscheidungen
+
+Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entscheidet. Status: **offen** · **Annahme** (wird bis zur Bestätigung so behandelt) · **festgelegt** (gilt; Änderung nur mit neuem Eintrag im Protokoll).
+
+| ID | Thema | Status | Festlegung bzw. Frage | v1-Bezug |
+|---|---|---|---|---|
+| D-01 | Material und Freigabe | **offen** | Gibt ein Creator schriftlich frei, oder nimmst du eigene Aufnahmen? Das ist das Gate für Phase 1 und 2. | v1 00 §7 |
+| D-02 | Geschäftsmodell | **offen** | Dienstleistung für einen Creator (Posten auf dessen Accounts) oder eigene Clip-Accounts? Davon hängen Rechte, Monetarisierung und spätere Upload-Anbindungen ab. | v1 00 §8 |
+| D-03 | Nische im Pilot | Annahme | Deutschsprachiges GTA RP, ein Creator, ein festes Layout | D03, D04 |
+| D-04 | Umfang des Pilots | festgelegt (v2) | Abgeschlossene VODs, manueller Review, manueller Upload, kein automatisches Posten | D02, D05, D08 |
+| D-05 | Reihenfolge | festgelegt (v2) | Erst Machbarkeitstest der Momentsuche (Phase 2), dann Clip-Qualität und Oberfläche | 08 §5 (geändert) |
+| D-06 | Technik | festgelegt (v2) | Python 3.12 mit uv, FFmpeg, faster-whisper auf der CPU, JSON-Dateien, ab Phase 4 SQLite, ein Worker. Kein PostgreSQL und kein Docker im Pilot | D06, 01 §2 (geändert) |
+| D-07 | Repo und Ablage | festgelegt (11.11.) | Privates GitHub-Repo `tt-clipping` ist die Quelle der Wahrheit. Medien liegen lokal in `TTClipping-Daten`; Ein- und Ausgang über Dropbox `TT-Clipping` | 09 §1 |
+| D-08 | Externes Tool | festgelegt (v2) | Crayo und/oder OpusClip als Vergleich in Phase 1, von Hand. Als Finder zulässig, wenn es besser ist | D07 |
+| D-09 | Budget | **offen** | Limit pro Lauf, pro Monat und für den Pilot gesamt. v1 nannte 100–150 € als Diskussionsrahmen | D11 |
+| D-10 | Rechner für die Transkription | **offen** | Windows-Laptop als Standard. Mac mini M2 oder API-Transkription, falls die gemessene Laufzeit in Phase 2 zu lang ist | 01 §6 |
+| D-11 | API-Anbieter für `clip rank` | **offen** | Anthropic oder OpenAI. Erst in Phase 2b nötig; vorher Ranking über das vorhandene Abo | 07 |
+| D-12 | iPad-Zugang | **offen** | Tailscale oder nur Desktop. Erst in Phase 4 nötig | 01 §6, 05 §4 |
+| D-13 | Keine Clip-Quote | festgelegt | Keine Mindestanzahl Clips pro VOD; schwache Szenen werden nicht ausgegeben | D09 |
+| D-14 | Nachvollziehbarkeit | festgelegt | Jede Prompt-, Modell-, Regel- und Schnittversion wird gespeichert | D10 |
+| D-15 | Zweite Nische | festgelegt | Erst nach bestandenem Pilot. Bis dahin sind Profile nur Konfigurationsdateien | D01, D12 |
+
+## Protokoll
+
+| Datum | Eintrag |
+|---|---|
+| 11.11.2026 | Gesamtbauplan v1 geprüft (siehe [REVIEW-2026-11-11.md](REVIEW-2026-11-11.md)). Der Nutzer beauftragt die Überarbeitung zu einem für ihn realisierbaren Plan und das Anlegen von Repo und Ablage. Daraus entstehen Bauplan v2 sowie D-04 bis D-08 als „festgelegt (v2)“. Der Nutzer kann jede dieser Festlegungen mit einem neuen Eintrag ändern. |
