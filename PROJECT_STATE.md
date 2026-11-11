@@ -27,6 +27,7 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
   - `ttclip.example.toml`
   - Tests unter `tests/` mit synthetischen Medien: Umlaut- und Leerzeichenpfade, MKV mit zwei Tonspuren, variable Bildrate, abgeschnittene MP4. Die Tests berühren den echten Benutzerordner nicht.
 - Der Befehl heißt `ttclip`, weil Windows schon `clip.exe` hat (DECISIONS-Protokoll).
+- 11.11.: Große Aufnahmen bleiben lokal, weil der Dropbox-Speicher nicht reicht. Neuer Standard-Eingang `C:\Users\nilsv\TTClipping-Daten\inbox` (von `ttclip doctor` angelegt). Dropbox nur noch optional für fertige Clips. 48 Tests grün.
 
 ## Bekannte Grenzen
 
@@ -35,12 +36,12 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 
 ## Nächster Schritt
 
-- **Nutzer, für den Start von Phase 2 nötig:** D-01 klären (Creator mit Freigabe nach [templates/freigabe-checkliste.md](templates/freigabe-checkliste.md) oder eigene Aufnahmen) und das **Kalibrierungs-VOD** besorgen.
+- **Nutzer, für den Start von Phase 2 nötig:** D-01 klären (Creator mit Freigabe nach [templates/freigabe-checkliste.md](templates/freigabe-checkliste.md) oder eigene Aufnahmen) und das **Kalibrierungs-VOD** nach `C:\Users\nilsv\TTClipping-Daten\inbox` legen. Bei eigenen Aufnahmen trägst du diesen Ordner in OBS als Aufnahmepfad ein.
 - **Nutzer, darf später kommen (D-17):**
   - Annotation in `annotation.csv`, bevor du irgendeinen Vorschlag siehst; gut während der Transkription.
   - Danach Crayo-Top-5 in `crayo-bewertung.csv`. Beides muss bis Phase 2c fertig sein.
   - Die zwei Test-VODs werden erst in Phase 5 gebraucht.
-- **Nutzer, nebenbei:** Dropbox-Speicher prüfen und den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
+- **Nutzer, nebenbei:** den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
 - **Coding-Agent (Phase 2a):** sobald ein Kalibrierungs-VOD vorliegt, mit `ttclip ingest` und `ttclip transcribe` beginnen. Vorher faster-whisper per `uv add` aufnehmen und das Modell bewusst herunterladen.
 
 ## Offene Entscheidungen (Top 5)
@@ -56,4 +57,4 @@ D-01 Material · D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die T
 - uv 0.13.7 über WinGet. Python 3.12.16 wird von uv verwaltet; `python` im System ist weiter nur der Store-Alias, das ist egal.
 - FFmpeg/ffprobe 9.0.2 (gyan.dev über WinGet) mit libx264, aac, libass, `ebur128`, `loudnorm`.
 - Git, GitHub CLI angemeldet. 148 GB frei auf C:.
-- Lokale Konfiguration `ttclip.toml` (nicht in Git) zeigt auf `C:\Users\nilsv\TTClipping-Daten` und die Dropbox-Ordner.
+- Lokale Konfiguration `ttclip.toml` (nicht in Git) zeigt auf `C:\Users\nilsv\TTClipping-Daten`. Die Inbox ist lokal; als Exports-Kopie dient `Dropbox\TT-Clipping\exports`.

@@ -133,15 +133,26 @@ def check_data_root(config: Config, create: bool = True, cwd: Path | None = None
     return checks
 
 
-def check_dropbox(config: Config) -> list[Check]:
+def check_inbox_exports(config: Config) -> list[Check]:
     checks: list[Check] = []
-    for label, path in (("Inbox", config.inbox), ("Exports", config.exports)):
-        if path is None:
-            checks.append(Check(label, INFO, "nicht konfiguriert (optional)"))
-        elif path.is_dir():
-            checks.append(Check(label, OK, str(path)))
-        else:
-            checks.append(Check(label, WARN, f"{path} existiert nicht"))
+
+    inbox = config.inbox
+    if not inbox.is_dir():
+        checks.append(Check("Inbox", WARN, f"{inbox} existiert nicht"))
+    elif _is_in_sync_folder(inbox):
+        checks.append(
+            Check("Inbox", WARN, f"{inbox} liegt in einem Sync-Ordner – große Aufnahmen belegen dort Cloud-Speicher")
+        )
+    else:
+        checks.append(Check("Inbox", OK, f"{inbox} (neue Aufnahmen hier ablegen)"))
+
+    exports = config.exports
+    if exports is None:
+        checks.append(Check("Exports", INFO, "kein Zusatzordner (optional, z. B. Dropbox fürs Handy)"))
+    elif exports.is_dir():
+        checks.append(Check("Exports", OK, str(exports)))
+    else:
+        checks.append(Check("Exports", WARN, f"{exports} existiert nicht"))
     return checks
 
 
@@ -151,7 +162,7 @@ def run_doctor(config: Config, create_dirs: bool = True, cwd: Path | None = None
         check_config(config),
         *check_tools(config),
         *check_data_root(config, create=create_dirs, cwd=cwd),
-        *check_dropbox(config),
+        *check_inbox_exports(config),
     ]
 
 

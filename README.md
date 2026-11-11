@@ -19,7 +19,7 @@ Lokale Windows-App: aus freigegebenen GTA-RP-Streamaufnahmen begründete Clipvor
 
 - **Claude Code** schreibt Code und führt FFmpeg aus. Ordner: `C:\Users\nilsv\Code\tt-clipping`, Startprompt [prompts/START-CODING.md](prompts/START-CODING.md).
 - **ChatGPT** liest das Repo über den GitHub-Connector, plant und prüft gegen. Startprompt: [prompts/START-CHATGPT.md](prompts/START-CHATGPT.md).
-- **Medien** liegen nie im Repo, sondern in `C:\Users\nilsv\TTClipping-Daten`. Ein- und Ausgang läuft über Dropbox `TT-Clipping/`.
+- **Medien** liegen nie im Repo, sondern lokal in `C:\Users\nilsv\TTClipping-Daten`. Neue Aufnahmen kommen in den Unterordner `inbox`. Fertige Clips können zusätzlich nach Dropbox `TT-Clipping/exports`, damit du sie am Handy hast.
 
 Regeln und Einrichtung: [docs/BAUPLAN.md §9](docs/BAUPLAN.md#9-zusammenarbeit-von-chatgpt-und-claude).
 
@@ -41,7 +41,7 @@ uv run --locked ttclip doctor
 
 | Befehl | Wirkung |
 |---|---|
-| `uv run --locked ttclip doctor` | Prüft Python, FFmpeg (libx264, aac, libass, Lautheit), Datenordner, Speicher und Dropbox-Ordner. Legt fehlende Datenordner an. Mit `--nur-pruefen` legt er nichts an |
+| `uv run --locked ttclip doctor` | Prüft Python, FFmpeg (libx264, aac, libass, Lautheit), Datenordner (mit `inbox`), Speicher und den optionalen Exports-Ordner. Legt fehlende Datenordner an. Mit `--nur-pruefen` legt er nichts an |
 | `uv run --locked ttclip probe <datei>` | Dauer, Video- und Tonspuren als JSON (Zeiten in ms). Warnt bei fehlendem Ton, variabler Bildrate und versetztem Start. Beschädigte Dateien: Exit-Code 1 |
 | `uv run --locked pytest` | Alle Tests; die Testvideos erzeugt FFmpeg selbst |
 

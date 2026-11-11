@@ -6,7 +6,7 @@ Diese Punkte sollte die schriftliche Freigabe abdecken, etwa per E-Mail oder Nac
 
 - [ ] Name bzw. Kanal des Creators und Datum der Freigabe
 - [ ] Welche Aufnahmen: einzelne VODs, Zeitraum oder alle künftigen Streams
-- [ ] Wer liefert die Dateien, auf welchem Weg (z. B. Dropbox-Dateianfrage), in welchem Format?
+- [ ] Wer liefert die Dateien, auf welchem Weg (Download-Link aus seiner Cloud, Transferdienst, USB-Stick/Festplatte), in welchem Format? Bei 10–30 GB pro VOD vorher klären.
 - [ ] Getrennte OBS-Tonspuren und Chat-Log verfügbar?
 
 ## Was erlaubt ist

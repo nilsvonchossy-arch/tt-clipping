@@ -8,8 +8,12 @@
 # Standard: <Benutzerordner>\TTClipping-Daten
 daten = 'C:\Users\nilsv\TTClipping-Daten'
 
-# Ein- und Ausgang über Dropbox (optional; Zeile löschen, wenn nicht genutzt)
-inbox = 'C:\Users\nilsv\Dropbox\TT-Clipping\inbox'
+# Eingang für neue Aufnahmen. Standard: <daten>\inbox (lokal).
+# Große VODs bleiben lokal; einen Cloud-Ordner hier nur eintragen, wenn genug Speicher da ist.
+# inbox = 'D:\Aufnahmen'
+
+# Optional: Zusatzordner für fertige Clips, z. B. Dropbox, um sie am Handy zu sehen.
+# Clips sind klein (20–60 s, grob 10–60 MB). Zeile löschen, wenn nicht gewünscht.
 exports = 'C:\Users\nilsv\Dropbox\TT-Clipping\exports'
 
 [pruefung]

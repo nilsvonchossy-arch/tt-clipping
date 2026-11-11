@@ -13,7 +13,7 @@ from pathlib import Path
 
 CONFIG_FILENAME = "ttclip.toml"
 ENV_CONFIG = "TTCLIP_CONFIG"
-DATA_SUBDIRS = ("quellen", "laeufe", "exporte", "referenz")
+DATA_SUBDIRS = ("inbox", "quellen", "laeufe", "exporte", "referenz")
 DEFAULT_MIN_FREE_GB = 50.0
 
 
@@ -24,8 +24,8 @@ class ConfigError(Exception):
 @dataclass(frozen=True)
 class Config:
     data_root: Path
-    inbox: Path | None
-    exports: Path | None
+    inbox_path: Path | None  # nur gesetzt, wenn [pfade] inbox konfiguriert ist
+    exports: Path | None  # optional, z. B. Dropbox-Ordner für fertige Clips
     min_free_gb: float
     ffmpeg: str | None
     ffprobe: str | None
@@ -34,6 +34,11 @@ class Config:
     @property
     def data_subdirs(self) -> dict[str, Path]:
         return {name: self.data_root / name for name in DATA_SUBDIRS}
+
+    @property
+    def inbox(self) -> Path:
+        """Eingang für neue Aufnahmen; Standard ist lokal <daten>\\inbox."""
+        return self.inbox_path or self.data_root / "inbox"
 
 
 def default_data_root() -> Path:
@@ -82,7 +87,7 @@ def load_config(path: Path | None = None, cwd: Path | None = None) -> Config:
 
     return Config(
         data_root=data_root,
-        inbox=_optional_path(pfade, "inbox"),
+        inbox_path=_optional_path(pfade, "inbox"),
         exports=_optional_path(pfade, "exports"),
         min_free_gb=float(min_free),
         ffmpeg=werkzeuge.get("ffmpeg") or None,
