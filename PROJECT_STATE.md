@@ -1,41 +1,45 @@
 # Projektstatus
 
-Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `phase-0-startklar`
+Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `main`
 
 ## Aktuelle Phase
 
-**Phase 0 (Startklar):** Code und Tests sind geschrieben, aber **nicht ausgeführt**, weil uv fehlt. **Phase 1 (Material):** kann parallel starten und liegt beim Nutzer.
-
-## Erledigt (mit Beleg)
-
-- 11.11.: Gesamtbauplan v1 geprüft, siehe [docs/REVIEW-2026-11-11.md](docs/REVIEW-2026-11-11.md).
-- 11.11.: Bauplan v2 geschrieben, Entscheidungsregister angelegt.
-- 11.11.: Privates GitHub-Repo `nilsvonchossy-arch/tt-clipping` angelegt und gepusht.
-- 11.11.: Dropbox-Ordner `TT-Clipping/inbox` und `TT-Clipping/exports` angelegt.
-- 11.11.: Phase-0-Code auf `phase-0-startklar`:
-  - `pyproject.toml`, `.python-version` (3.12)
-  - Paket `src/ttclip/` mit `ttclip doctor` und `ttclip probe`
-  - `ttclip.example.toml`
-  - Tests unter `tests/` mit synthetischen Medien (Umlaut- und Leerzeichenpfade, MKV mit zwei Tonspuren, variable Bildrate, abgeschnittene MP4)
-- 11.11.: Testmedien-Annahmen vorab direkt mit FFmpeg 9.0.2 geprüft:
-  - Die Datei mit variabler Bildrate meldet `r_frame_rate 30/1` gegen `avg_frame_rate 59/3`.
-  - Eine abgeschnittene MP4 lässt ffprobe mit Exit-Code 1 enden.
-  - Die Spurtitel im MKV werden gelesen.
+**Phase 0 (Startklar): abgeschlossen.** Phase 1 (Material und Referenz) liegt beim Nutzer. Phase 2 beginnt, sobald Material und Freigabe da sind (D-01).
 
 ## Gate Phase 0
 
-| Prüfung | Stand |
+Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
+
+| Prüfung | Ergebnis |
 |---|---|
-| `uv sync --locked` | nicht ausgeführt (uv fehlt) |
-| `uv run ttclip doctor` | nicht ausgeführt |
-| `uv run pytest` | nicht ausgeführt |
-| Befehle im README | noch offen, folgt nach grünem Lauf |
+| `uv sync --locked` | bestanden (7 Pakete, `uv.lock` eingecheckt) |
+| `uv run --locked pytest` | bestanden: 46 Tests, keiner übersprungen |
+| `uv run --locked ttclip doctor` (PowerShell, echte `ttclip.toml`) | bestanden: 0 Fehler, 0 Warnungen. Datenordner `C:\Users\nilsv\TTClipping-Daten` angelegt, Dropbox-Ordner gefunden |
+| `uv run --locked ttclip probe` | bestanden auf einem synthetischen 1080p60-MKV mit zwei benannten Tonspuren im Umlaut-Pfad. Eine beschädigte Datei liefert eine verständliche Meldung und Exit-Code 1 |
+| Befehle im README | erledigt |
+
+## Erledigt (mit Beleg)
+
+- 11.11.: Gesamtbauplan v1 geprüft: [docs/REVIEW-2026-11-11.md](docs/REVIEW-2026-11-11.md). Bauplan v2 und Entscheidungsregister angelegt.
+- 11.11.: Privates GitHub-Repo `nilsvonchossy-arch/tt-clipping`, Dropbox-Ordner `TT-Clipping/inbox` und `exports`.
+- 11.11.: Phase 0:
+  - Paket `src/ttclip` mit `ttclip doctor` und `ttclip probe`
+  - `ttclip.example.toml`
+  - Tests unter `tests/` mit synthetischen Medien: Umlaut- und Leerzeichenpfade, MKV mit zwei Tonspuren, variable Bildrate, abgeschnittene MP4. Die Tests berühren den echten Benutzerordner nicht.
+- Der Befehl heißt `ttclip`, weil Windows schon `clip.exe` hat (DECISIONS-Protokoll).
+
+## Bekannte Grenzen
+
+- Die VFR-Erkennung in `probe` ist eine Heuristik (`r_frame_rate` gegen `avg_frame_rate`). Eine belastbare Zeitstempelprüfung folgt beim Ingest in Phase 2.
+- Bei MKV ist `duration_ms` pro Spur `null`, weil MKV die Dauer dort nur als Tag speichert. Die Gesamtdauer steht in `duration_ms` der Datei.
 
 ## Nächster Schritt
 
-- **Nutzer:** in einer eigenen PowerShell `winget install --id astral-sh.uv -e` ausführen. Danach in einem neuen Fenster `uv python install 3.12`.
-- **Coding-Agent:** danach `uv lock`, `uv sync --locked`, `uv run pytest`, `uv run ttclip doctor` und `uv run ttclip probe` auf einer Testdatei ausführen. Fehler beheben, README-Befehle eintragen, nach `main` mergen, pushen.
-- **Nutzer:** D-01 klären (Creator mit Freigabe oder eigene Aufnahmen), Dropbox-Speicherplatz prüfen, ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
+- **Nutzer (Phase 1):**
+  - D-01 klären: Creator mit Freigabe ([templates/freigabe-checkliste.md](templates/freigabe-checkliste.md)) oder eigene Aufnahmen.
+  - 3 VODs besorgen, im Kalibrierungs-VOD 60–90 Minuten in `annotation.csv` annotieren, externes Tool testen.
+  - Außerdem: Dropbox-Speicher prüfen und den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
+- **Coding-Agent (Phase 2a):** sobald ein Kalibrierungs-VOD vorliegt, mit `ttclip ingest` und `ttclip transcribe` beginnen. Vorher faster-whisper per `uv add` aufnehmen und das Modell bewusst herunterladen.
 
 ## Offene Entscheidungen (Top 5)
 
@@ -43,12 +47,11 @@ D-01 Material · D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die T
 
 ## Blocker
 
-- uv und Python 3.12 fehlen (Nutzer installiert sie).
 - Kein Testmaterial (D-01). Phase 2 kann erst danach beginnen.
 
 ## Umgebung (geprüft 11.11.2026)
 
-- FFmpeg/ffprobe 9.0.2 (gyan.dev über WinGet) mit libx264, aac, libass (`subtitles`, `ass`), `ebur128`, `loudnorm`.
-- Git, GitHub CLI (angemeldet), Node.js. 148 GB frei auf C:.
-- Es fehlen uv und Python 3.12 (`python` ist nur der Store-Alias). Nicht benötigt: Docker, PostgreSQL.
-- Windows hat ein eigenes `clip.exe`, daher heißt der Befehl `ttclip`.
+- uv 0.13.7 über WinGet. Python 3.12.16 wird von uv verwaltet; `python` im System ist weiter nur der Store-Alias, das ist egal.
+- FFmpeg/ffprobe 9.0.2 (gyan.dev über WinGet) mit libx264, aac, libass, `ebur128`, `loudnorm`.
+- Git, GitHub CLI angemeldet. 148 GB frei auf C:.
+- Lokale Konfiguration `ttclip.toml` (nicht in Git) zeigt auf `C:\Users\nilsv\TTClipping-Daten` und die Dropbox-Ordner.

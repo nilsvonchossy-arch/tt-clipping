@@ -2,7 +2,7 @@
 
 Lokale Windows-App: aus freigegebenen GTA-RP-Streamaufnahmen begründete Clipvorschläge erstellen, prüfen und als 9:16-MP4 exportieren. Gepostet wird manuell.
 
-**Stand:** Planung abgeschlossen, noch kein lauffähiger Code. Details in [PROJECT_STATE.md](PROJECT_STATE.md).
+**Stand:** Phase 0 abgeschlossen (Systemcheck und Metadaten). Die Momentsuche folgt in Phase 2. Details in [PROJECT_STATE.md](PROJECT_STATE.md).
 
 | Datei | Inhalt |
 |---|---|
@@ -23,6 +23,26 @@ Lokale Windows-App: aus freigegebenen GTA-RP-Streamaufnahmen begründete Clipvor
 
 Regeln und Einrichtung: [docs/BAUPLAN.md §9](docs/BAUPLAN.md#9-zusammenarbeit-von-chatgpt-und-claude).
 
+## Einrichtung (einmalig)
+
+Voraussetzungen: Git, [uv](https://docs.astral.sh/uv/) (`winget install --id astral-sh.uv -e`) und FFmpeg mit libass (`winget install --id Gyan.FFmpeg -e`). In PowerShell:
+
+```powershell
+Set-Location C:\Users\nilsv\Code\tt-clipping
+uv python install 3.12
+uv sync --locked
+Copy-Item ttclip.example.toml ttclip.toml   # Pfade bei Bedarf anpassen
+uv run --locked ttclip doctor
+```
+
+`ttclip doctor` muss mit „0 Fehler“ enden. Warnungen erklären sich in der Zeile selbst.
+
 ## Befehle
 
-Noch keine; sie folgen ab Phase 0.
+| Befehl | Wirkung |
+|---|---|
+| `uv run --locked ttclip doctor` | Prüft Python, FFmpeg (libx264, aac, libass, Lautheit), Datenordner, Speicher und Dropbox-Ordner. Legt fehlende Datenordner an. Mit `--nur-pruefen` legt er nichts an |
+| `uv run --locked ttclip probe <datei>` | Dauer, Video- und Tonspuren als JSON (Zeiten in ms). Warnt bei fehlendem Ton, variabler Bildrate und versetztem Start. Beschädigte Dateien: Exit-Code 1 |
+| `uv run --locked pytest` | Alle Tests; die Testvideos erzeugt FFmpeg selbst |
+
+Wichtig: immer `uv run … ttclip` eingeben, nie nur `clip`. `clip` ist ein Windows-Programm für die Zwischenablage.

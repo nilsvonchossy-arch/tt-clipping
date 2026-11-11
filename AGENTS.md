@@ -55,4 +55,14 @@ ChatGPT und claude.ai liefern Änderungen als Übergabe nach `templates/HANDOFF.
 
 ## Befehle
 
-Werden ab Phase 0 ergänzt.
+Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2.
+
+```powershell
+uv sync --locked                      # Abhängigkeiten laut uv.lock
+uv run --locked pytest                # Tests (erzeugen eigene synthetische Medien)
+uv run --locked ttclip doctor         # Systemcheck; legt den Datenordner an
+uv run --locked ttclip doctor --json
+uv run --locked ttclip probe <datei>  # Metadaten als JSON
+```
+
+Neue Abhängigkeiten nur mit `uv add <paket>` (bzw. `uv add --dev <paket>`) hinzufügen, damit `uv.lock` aktuell bleibt.
