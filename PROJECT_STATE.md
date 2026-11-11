@@ -4,7 +4,7 @@ Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `pha
 
 ## Aktuelle Phase
 
-**Phase 2a (lokale Pipeline): abgeschlossen, technisches Gate bestanden.** Ausschließlich `ingest`, `transcribe`, `signals`, `windows`; Phase 2b/2c nicht begonnen. Phase 0 bleibt abgeschlossen. Annotation und Crayo-Bewertung liegen weiterhin beim Nutzer (D-17).
+**Phase 2a (lokale Pipeline): abgeschlossen, technisches Gate bestanden.** Ausschließlich `ingest`, `transcribe`, `signals`, `windows`; Phase 2b/2c nicht begonnen. Phase 0 bleibt abgeschlossen. Fünf Nutzerhighlights liegen als lokale Rohfassung vor; Crayo-Bewertung weiterhin offen (D-17).
 
 ## Gate Phase 2a
 
@@ -51,6 +51,20 @@ der lokal eingelesenen PCM-Samples; kein zusätzlicher Download und keine Änder
   Rohmessung, Modell-/Audiohashes und Parameter stehen im lokalen Transkript und Manifest.
 - Alle VOD-Artefakte liegen ausschließlich unter `TTClipping-Daten\quellen\<source_id>`, nicht in Git.
 
+## Nutzerreferenz zum Kalibrierungs-VOD
+
+- 11.11.: Fünf vom Nutzer selbst notierte Highlights samt Titel als unveränderliche lokale Rohfassung
+  `C:\Users\nilsv\TTClipping-Daten\referenz\annotation_KAL-01_v1.json` gesichert; Inhalte bleiben außerhalb von Git.
+- Zeitangaben sind ungefähr. Eine vom Nutzer bestätigte Zeitkorrektur wurde übernommen;
+  unbekannte Höhepunkte, Typen und Zusatzbewertungen bleiben `null`.
+- Prüfung **bestanden**: fünf Einträge, alle Start-/Endintervalle innerhalb der registrierten Quelle,
+  bestätigte Korrektur übernommen, JSON nach dem Schreiben erneut eingelesen.
+  Abgleich mit dem Bildinhalt **nicht ausgeführt**; keine neuen KI-Vorschläge erzeugt.
+- Nutzerhinweis: Das VOD war schwer zu bewerten; später ein weiteres Kalibrierungs-VOD versuchen.
+  Die zwei zurückgehaltenen Test-VODs bleiben bis Phase 5 unangetastet. Die Aussagekraft dieses ersten VODs ist begrenzt.
+- Dieser Chat kennt nun die Nutzerreferenz. Eine unabhängige Runde 1 muss in einem frischen Kontext
+  ohne diese Referenz, Titel oder daraus abgeleitete Beispiele erfolgen. Phase 2b bleibt unbegonnen.
+
 ## Gate Phase 0
 
 Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
@@ -93,11 +107,13 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 - **Phase 2a ist fertig.** Der Stand bleibt auf `phase-2-momentsuche`; kein Merge nach `main` in dieser Sitzung.
 - **Nutzer:** zwei Test-VODs bis Phase 5 zurückhalten und vorher weder ansehen noch auswerten.
 - **Nutzer, darf später kommen (D-17):**
-  - Annotation in `annotation.csv`, bevor du irgendeinen Vorschlag siehst; gut während der Transkription.
+  - Fünf Highlights liegen als lokale JSON-Rohfassung vor (siehe Nutzerreferenz); ungefähre Zeiten sind gekennzeichnet.
+    Vor der Auswertung bei Bedarf vervollständigen und in die Annotation-Tabelle überführen.
   - Danach Crayo-Top-5 in `crayo-bewertung.csv`. Beides muss bis Phase 2c fertig sein.
   - Die zwei Test-VODs werden erst in Phase 5 gebraucht.
 - **Nutzer, nebenbei:** den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
-- **Nach eigenem Auftrag für Phase 2b:** Fenster mit versioniertem Ranking-Prompt beurteilen; zunächst ohne API. Kein Ranking in dieser Sitzung.
+- **Nach eigenem Auftrag für Phase 2b:** Runde 1 in frischem Kontext ausschließlich mit Fenstern und Rubrik,
+  ohne Zugriff auf die Nutzerannotation, ihre Titel oder Beispiele. Zunächst ohne API. Kein Ranking in dieser Sitzung.
 
 ## Offene Entscheidungen (Top 5)
 
@@ -106,7 +122,8 @@ D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die Transkription · D
 ## Blocker
 
 - Keine technischen Blocker für Phase 2a. D-10 kann anhand der gemessenen 37,79 min pro Quellstunde bewertet werden.
-- Annotation und Crayo-Bewertung fehlen weiterhin für Phase 2c; die zwei zurückgehaltenen Test-VODs werden erst in Phase 5 benötigt.
+- Nutzerannotation liegt als vorläufige Rohfassung vor; Crayo-Bewertung fehlt weiterhin für Phase 2c.
+  Die zwei zurückgehaltenen Test-VODs werden erst in Phase 5 benötigt.
 
 ## Umgebung (geprüft 11.11.2026)
 
