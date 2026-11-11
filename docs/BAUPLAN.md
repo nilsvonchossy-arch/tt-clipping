@@ -187,6 +187,8 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 
 - **EditPlan pro Kandidat:** Quellintervalle, Layout, Crops in normierten Koordinaten (0–1), Untertitel-Preset. Jede Version ist unveränderlich.
 - **Zwei Layouts:** *Reaktion* (Facecam oben, Gameplay unten) und *Action* (Gameplay groß, Facecam klein). Die Facecam-Position wird einmal pro Creator vermessen. Das Gameplay darf die eingebrannte Facecam nicht doppelt zeigen.
+- **Lehre aus dem OpusClip-Vergleich (11.11.):** Opus hat starke Momente gefunden, aber alle 6 Clips waren nicht postbar, weil vom Gameplay zu wenig zu sehen war (`wrong_crop`). Deshalb gilt: **Standard ist Gameplay groß** und möglichst vollständig, die Facecam klein.
+- **Dynamische Facecam (Wunsch des Nutzers):** Bei lauten Reaktionen wird die Facecam für einige Sekunden groß, danach geht es zurück zum Gameplay. Den Auslöser liefern das Lautheitssignal aus Phase 2a und Reaktionswörter im Transkript. Die Übergänge sind ruhig, ohne hektisches Springen; eine Mindestdauer pro Zustand und ein manueller Override sind möglich. Das ist ein EditPlan-Feld `layout_timeline`, keine dritte Layout-Variante.
 - **Untertitel** als ASS über libass: höchstens 2 Zeilen, ein schlichter Stil und einer mit Wortmarkierung. Sie laufen auf der Ausgabezeitachse; kein Cue liegt hinter dem Clipende. Das Rohtranskript bleibt, Korrekturen sind eine neue Fassung.
 - **Ton:** Lautheit normalisieren (`loudnorm`), Limiter, keine Musik hinzufügen.
 - **Grenzen:** Start und Ende rasten an Satz- oder Handlungsgrenzen ein und lassen sich korrigieren.
