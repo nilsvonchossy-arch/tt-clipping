@@ -1,0 +1,2 @@
+vod_id,tool,rang,start_hhmmss,ende_hhmmss,zitat,postbar,fehlergrund,was_gut,notiz
+KAL-01,crayo,1,01:12:00,01:12:45,"""Ich schwöre, ich war das nicht""",nein,no_payoff,,"Beispielzeile – ersetzen: laut, aber die Pointe fehlt"

@@ -19,6 +19,8 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 | D-13 | Keine Clip-Quote | festgelegt | Keine Mindestanzahl Clips pro VOD; schwache Szenen werden nicht ausgegeben | D09 |
 | D-14 | Nachvollziehbarkeit | festgelegt | Jede Prompt-, Modell-, Regel- und Schnittversion wird gespeichert | D10 |
 | D-15 | Zweite Nische | festgelegt | Erst nach bestandenem Pilot. Bis dahin sind Profile nur Konfigurationsdateien | D01, D12 |
+| D-16 | Crayo als Beispielquelle | festgelegt (11.11., Nutzer) | Crayo-Vorschläge zum Kalibrierungs-VOD werden von dir bewertet. Postbare werden zu Positiv-, verworfene zu Negativbeispielen für den Highlight-Prompt (Runde 2 in Phase 2b). Crayo ist kein Maßstab für „gut“, nachgeahmt wird nicht | – |
+| D-17 | Zeitpunkt der Annotation | festgelegt (11.11.) | Phase 2 startet schon mit Freigabe und Kalibrierungs-VOD. Annotation und Crayo-Bewertung müssen erst bis Phase 2c fertig sein und werden vor dem Ansehen von Vorschlägen erstellt. Test-VODs erst bis Phase 5 | 06 §2 |
 
 ## Protokoll
 
@@ -27,3 +29,4 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 | 11.11.2026 | Gesamtbauplan v1 geprüft (siehe [REVIEW-2026-11-11.md](REVIEW-2026-11-11.md)). Der Nutzer beauftragt die Überarbeitung zu einem für ihn realisierbaren Plan und das Anlegen von Repo und Ablage. Daraus entstehen Bauplan v2 sowie D-04 bis D-08 als „festgelegt (v2)“. Der Nutzer kann jede dieser Festlegungen mit einem neuen Eintrag ändern. |
 | 11.11.2026 | Der Befehl heißt `ttclip` statt `clip`, die Konfiguration `ttclip.toml`. Grund: Windows bringt `C:\Windows\System32\clip.exe` (Zwischenablage) mit. Ein versehentlich gestartetes `clip` würde dort auf Eingabe warten. Das Paket heißt `ttclip`, das Projekt `tt-clipping`. |
 | 11.11.2026 | Phase 0 nutzt nur die Python-Standardbibliothek (argparse, tomllib), ohne CLI-Framework. Weniger Abhängigkeiten; ein Framework kann später kommen, wenn die Befehle wachsen. |
+| 11.11.2026 | Idee des Nutzers: Die KI soll von Crayo lernen. Umgesetzt als D-16 (bewertete Beispiele, zwei Runden ohne und mit Beispielen) und D-17 (Annotation darf später kommen, aber vor dem Ansehen von Vorschlägen). Die Rollen aus v1 sind in BAUPLAN §2 den Phasen zugeordnet; einen eigenen Schritt „Chats bauen“ gibt es nicht. Neue Vorlage `templates/crayo-bewertung.csv`. |

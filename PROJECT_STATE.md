@@ -35,10 +35,12 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 
 ## Nächster Schritt
 
-- **Nutzer (Phase 1):**
-  - D-01 klären: Creator mit Freigabe ([templates/freigabe-checkliste.md](templates/freigabe-checkliste.md)) oder eigene Aufnahmen.
-  - 3 VODs besorgen, im Kalibrierungs-VOD 60–90 Minuten in `annotation.csv` annotieren, externes Tool testen.
-  - Außerdem: Dropbox-Speicher prüfen und den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
+- **Nutzer, für den Start von Phase 2 nötig:** D-01 klären (Creator mit Freigabe nach [templates/freigabe-checkliste.md](templates/freigabe-checkliste.md) oder eigene Aufnahmen) und das **Kalibrierungs-VOD** besorgen.
+- **Nutzer, darf später kommen (D-17):**
+  - Annotation in `annotation.csv`, bevor du irgendeinen Vorschlag siehst; gut während der Transkription.
+  - Danach Crayo-Top-5 in `crayo-bewertung.csv`. Beides muss bis Phase 2c fertig sein.
+  - Die zwei Test-VODs werden erst in Phase 5 gebraucht.
+- **Nutzer, nebenbei:** Dropbox-Speicher prüfen und den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
 - **Coding-Agent (Phase 2a):** sobald ein Kalibrierungs-VOD vorliegt, mit `ttclip ingest` und `ttclip transcribe` beginnen. Vorher faster-whisper per `uv add` aufnehmen und das Modell bewusst herunterladen.
 
 ## Offene Entscheidungen (Top 5)

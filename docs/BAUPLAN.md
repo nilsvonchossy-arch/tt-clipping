@@ -51,6 +51,19 @@ Eine lokale Windows-App macht aus freigegebenen GTA-RP-Streamaufnahmen bis zu f�
 
 Pro Phase arbeitet genau ein Coding-Agent mit Schreibzugriff. Die Zusammenarbeit steht in Abschnitt 9.
 
+### Die Chat-Rollen aus v1: wo sie im Pilot stecken
+
+In v1 sollte jede Aufgabe einen eigenen Chat bekommen. In v2 wird jede Rolle zu einem **Prompt plus Befehl** in der App, gebaut in der Phase, in der sie gebraucht wird. Gearbeitet wird pro Phase in **einer** Claude-Code-Sitzung mit genau dieser Aufgabe (Startprompt: [`prompts/START-CODING.md`](../prompts/START-CODING.md)). Einen eigenen Schritt „Chats bauen“ gibt es nicht.
+
+| Rolle aus v1 | Wird im Pilot zu | Phase |
+|---|---|---|
+| Momentfinder (Highlights) | `prompts/ranking_v1.md` und `prompts/beispiele_v1.md`, Befehl `ttclip rank` | 2 |
+| Gestaltung und Schnitt | `ttclip render` mit Layouts, Untertiteln und Ton | 3 |
+| Redaktion (Titel, Caption) | Caption-Vorschlag im Exportpaket | 3 |
+| Review | Lokale Review-Seite | 4 |
+| Nischenradar | Recherche im ChatGPT-Chat bei Bedarf, kein Code | jederzeit |
+| Ergebnisanalyse | Analytics-Rückfluss | nach dem Pilot |
+
 ## 3. Rechner und Werkzeuge
 
 Vorabcheck vom 10. und 11. November:
@@ -91,7 +104,7 @@ C:\Users\nilsv\Dropbox\TT-Clipping\
 
 ## 5. Phasen
 
-Jede Phase endet mit einem Gate, erst danach beginnt die nächste. Die Aufwände sind grobe Schätzungen und werden nach Phase 2 neu angesetzt.
+Jede Phase endet mit einem Gate, erst danach beginnt die nächste. Einzige Ausnahme: Teile von Phase 1 laufen parallel zu Phase 2 (siehe dort). Die Aufwände sind grobe Schätzungen und werden nach Phase 2 neu angesetzt.
 
 ### Phase 0 · Startklar
 
@@ -106,14 +119,22 @@ Jede Phase endet mit einem Gate, erst danach beginnt die nächste. Die Aufwände
 
 ### Phase 1 · Material und Referenz
 
-*Deine Arbeit, etwa 4–6 Stunden, parallel zu Phase 0 möglich*
+*Deine Arbeit, etwa 4–6 Stunden. Nur Schritt 1 muss vor Phase 2 erledigt sein; die Schritte 3 und 4 laufen gut parallel zur Transkription in Phase 2a.*
 
-1. **Material klären (D-01).** Entweder ein Creator gibt schriftlich frei, oder du nimmst eigene Aufnahmen. Die Freigabe muss abdecken: Bearbeitung, Verarbeitung durch KI-Dienste, Posten auf welchen Accounts, kommerziell ja oder nein. Vorlage: [`templates/freigabe-checkliste.md`](../templates/freigabe-checkliste.md).
-2. **3 VODs besorgen:** 1 Kalibrierungs-VOD und 2 Test-VODs, die bis Phase 5 zurückgehalten werden. Wenn möglich mit getrennten OBS-Tonspuren (Mikrofon, Spiel) und Chat-Log.
-3. **Annotieren.** Im Kalibrierungs-VOD einen Block von 60–90 Minuten vollständig ansehen. Jeden guten Moment in [`templates/annotation.csv`](../templates/annotation.csv) eintragen, auch stille Szenen. Die Test-VODs annotierst du erst in Phase 5, damit nichts davon in Prompts landet.
-4. **Externer Vergleich.** Denselben Block in Crayo und/oder OpusClip hochladen, aber nur wenn die Freigabe Drittanbieter erlaubt. Die Top 5, die Kosten und die Wartezeit notieren.
+**Vor dem Start von Phase 2:**
 
-**Gate:** Material und Freigabe liegen vor, die Annotation ist fertig, der externe Vergleich ist protokolliert oder begründet als „nicht möglich“ vermerkt.
+1. **Material klären (D-01).** Entweder ein Creator gibt schriftlich frei, oder du nimmst eigene Aufnahmen. Die Freigabe muss abdecken: Bearbeitung, Verarbeitung durch KI-Dienste und Crayo, Posten auf welchen Accounts, kommerziell ja oder nein. Vorlage: [`templates/freigabe-checkliste.md`](../templates/freigabe-checkliste.md). Dazu das **Kalibrierungs-VOD**, wenn möglich mit getrennten OBS-Tonspuren (Mikrofon, Spiel) und Chat-Log.
+
+**Bis Phase 5 (dürfen später kommen):**
+
+2. **Zwei Test-VODs.** Sie werden bis zur Abnahme zurückgehalten: Weder du noch die KI wertet sie vorher aus, sonst kennt das System die Prüfung schon.
+
+**Bis zur Auswertung in Phase 2c, gern während die Transkription läuft:**
+
+3. **Selbst annotieren, bevor du irgendeinen Vorschlag siehst.** Im Kalibrierungs-VOD einen Block von 60–90 Minuten vollständig ansehen und jeden guten Moment in [`templates/annotation.csv`](../templates/annotation.csv) eintragen, auch stille Szenen. Die Kurzvariante mit 30–45 Minuten geht auch, liefert aber eine weniger belastbare Trefferquote. Wichtig ist die Reihenfolge: Hast du die Vorschläge von Crayo oder der KI schon gesehen, färben sie dein Urteil.
+4. **Crayo bewerten, nicht nachmachen.** Dasselbe Kalibrierungs-VOD in Crayo (und/oder OpusClip) hochladen, nur wenn die Freigabe Drittanbieter erlaubt. Die Top 5 in [`templates/crayo-bewertung.csv`](../templates/crayo-bewertung.csv) bewerten: postbar ja oder nein, Grund, ungefähre Zeit im VOD und ein kurzes Zitat aus dem Clip. Über das Zitat findet der Coding-Agent die Stelle im Transkript. Kosten und Wartezeit notieren.
+
+**Gate für Phase 2c:** Annotation und Crayo-Bewertung liegen vor, oder der Crayo-Test ist begründet als „nicht möglich“ vermerkt.
 
 ### Phase 2 · Machbarkeitstest Momentsuche
 
@@ -131,16 +152,21 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 **2b · Ranking**
 
 - **Zuerst ohne API.** Der Coding-Agent liest die Fenster mit dem versionierten Prompt `prompts/ranking_v1.md` und schreibt `candidates.json`. Das testet die Idee mit dem vorhandenen Abo und ohne API-Kosten.
+- **Zwei Runden, erst ohne, dann mit Spickzettel.**
+  - *Runde 1* arbeitet nur mit der Rubrik aus Abschnitt 7. Sie ist die saubere Messung.
+  - *Runde 2* bekommt zusätzlich Beispiele in `prompts/beispiele_v1.md`. Der Coding-Agent baut sie aus deiner Annotation (gute Momente), den von dir als postbar bewerteten Crayo-Clips (gute Momente) und den verworfenen Crayo-Clips mit Grund (was zu vermeiden ist, etwa „laut, aber ohne Pointe“).
+  - Runde 2 läuft auf demselben VOD, aus dem die Beispiele stammen, und fällt deshalb eher zu gut aus. Ob die Beispiele wirklich helfen, zeigt erst Phase 5.
+- **Lernen heißt hier:** Beispiele und Regeln stehen versioniert im Repo, und jede Sitzung liest sie dort. Weder ein Chat noch das Modell merkt sich etwas dauerhaft. Crayo dient als bewertete Beispielquelle, nicht als Maßstab für „gut“.
 - **Wenn das trägt:** `ttclip rank` schickt denselben Prompt per API. Die JSON-Antwort wird validiert (IDs, Zeitbereiche, Wertebereiche, Duplikate). Modell, Prompt-Version, Tokens und Kosten landen im CostLog. Fehlt ein Schlüssel oder schlägt der Aufruf fehl, greift eine Baseline aus den Signalen.
 - **Sprecher:** Das Modell markiert Sprecherwechsel aus dem Kontext. Eine echte Sprechertrennung, etwa mit pyannote, kommt nur dazu, wenn die Auswertung zeigt, dass falsche Zuordnung die Vorschläge verdirbt.
 
 **2c · Auswertung**
 
-- `ttclip preview` erzeugt einfache 9:16-Vorschauen (480 × 854, Gameplay mittig) für die Top 5.
-- `ttclip blind` mischt die eigenen Vorschläge mit denen des externen Tools und vergibt Zufalls-IDs. Du bewertest in [`templates/bewertung.csv`](../templates/bewertung.csv), ohne die Herkunft zu kennen.
-- Kennzahlen: Precision@5 mit Nenner, Treffer gegen deine Annotation, Laufzeit pro Stufe, Kosten.
+- `ttclip preview` erzeugt einfache 9:16-Vorschauen (480 × 854, Gameplay mittig) für die Top 5 beider Runden.
+- `ttclip blind` mischt die Vorschläge aus Runde 1 und 2 und vergibt Zufalls-IDs. Du bewertest in [`templates/bewertung.csv`](../templates/bewertung.csv), ohne zu wissen, aus welcher Runde ein Vorschlag stammt. Die Crayo-Vorschläge hast du schon in Phase 1 bewertet.
+- Kennzahlen je Runde: Precision@5 mit Nenner und Treffer gegen deine Annotation (welche guten Momente hat die KI verpasst?). Dazu der Vergleich mit Crayos postbaren Top 5, die Laufzeit pro Stufe und die Kosten.
 
-**Entscheidung nach Phase 2**, festgehalten in [DECISIONS.md](DECISIONS.md):
+**Entscheidung nach Phase 2**, festgehalten in [DECISIONS.md](DECISIONS.md). Maßgeblich ist die bessere Runde. Liegen die beiden Runden auf verschiedenen Seiten einer Schwelle, zählt im Zweifel Runde 1.
 
 | Ergebnis auf dem Kalibrierungs-VOD | Weiter mit |
 |---|---|
@@ -160,6 +186,7 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 - **Untertitel** als ASS über libass: höchstens 2 Zeilen, ein schlichter Stil und einer mit Wortmarkierung. Sie laufen auf der Ausgabezeitachse; kein Cue liegt hinter dem Clipende. Das Rohtranskript bleibt, Korrekturen sind eine neue Fassung.
 - **Ton:** Lautheit normalisieren (`loudnorm`), Limiter, keine Musik hinzufügen.
 - **Grenzen:** Start und Ende rasten an Satz- oder Handlungsgrenzen ein und lassen sich korrigieren.
+- **Caption-Vorschlag:** Die KI schreibt aus dem Transkript einen kurzen Posting-Text, du prüfst ihn. Er darf nur behaupten, was im Clip zu sehen oder zu hören ist.
 - **`ttclip render`** schreibt in eine temporäre Datei, prüft sie mit ffprobe und benennt sie erst dann um. Das Exportpaket enthält MP4, SRT, `caption.txt` und `manifest.json` (Quelle, Kandidat, EditPlan-Version, Hash).
 
 **Gate:** 5 Clips laufen am Handy mit Ton sauber. Die Nacharbeitszeit ist gemessen.
@@ -185,7 +212,7 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 
 *1–2 Sitzungen plus deine Bewertung*
 
-- Die Test-VODs annotieren, dann die App und gegebenenfalls das externe Tool laufen lassen und blind bewerten.
+- Die Test-VODs zuerst selbst annotieren. Dann laufen die App und Crayo darauf, und du bewertest blind: `ttclip blind` mischt App- und Crayo-Vorschläge. Das ist der faire Vergleich, weil keine der beiden Seiten diese VODs vorher gesehen hat.
 - Bericht `docs/PILOT-BERICHT.md`: Kennzahlen mit Nennern, Kosten pro Clip, Nacharbeit (Median und P90), größte verbleibende Schwäche.
 - Danach entscheiden: ausbauen (Abschnitt 11), Finder tauschen oder stoppen.
 
@@ -294,7 +321,7 @@ Publishing-Adapter (erst nach Zugangsprüfung), Analytics-Rückfluss, zweite Nis
 | Phase | Deine Zeit | KI-Sitzungen | Rechenzeit |
 |---|---|---|---|
 | 0 Startklar | ca. 30 min | 1 | – |
-| 1 Material | 4–6 h | 0–1 | Upload/Download |
+| 1 Material | 4–6 h (Annotation gern während Phase 2a) | 0–1 | Upload/Download |
 | 2 Machbarkeit | 2–3 h Bewertung | 2–4 | Transkription, wird gemessen |
 | 3 Clips | 1–2 h | 2–3 | Render |
 | 4 Oberfläche | 1–2 h | 3–5 | – |
