@@ -1,6 +1,6 @@
 # Projektstatus
 
-Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `phase-2-momentsuche`
+Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `main` (Phase 2a gemergt)
 
 ## Aktuelle Phase
 
