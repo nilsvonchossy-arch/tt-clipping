@@ -1,5 +1,7 @@
 # Freigabe-Checkliste (Material eines Creators)
 
+**Gilt für das Veröffentlichen** (D-01). Fürs interne Testen mit öffentlichen YouTube-Videos ist keine Freigabe nötig. Bei einem Clipping-Programm prüfst du dessen Regeln gegen diese Punkte.
+
 Diese Punkte sollte die schriftliche Freigabe abdecken, etwa per E-Mail oder Nachricht, die du aufbewahrst. Das ist eine Arbeitshilfe, keine Rechtsberatung. Bei kommerzieller Nutzung im Zweifel fachlich prüfen lassen.
 
 ## Wer und was

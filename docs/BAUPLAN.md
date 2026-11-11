@@ -4,7 +4,7 @@ Stand 11. November 2026 · Gültige Arbeitsgrundlage. Ersetzt den Gesamtbauplan 
 
 ## In einem Satz
 
-Eine lokale Windows-App macht aus freigegebenen GTA-RP-Streamaufnahmen bis zu fünf begründete Clipvorschläge. Du prüfst und korrigierst sie in wenigen Minuten und postest das fertige 9:16-MP4 selbst.
+Eine lokale Windows-App macht aus deutschsprachigen Streamaufnahmen bis zu fünf begründete Clipvorschläge. Du prüfst und korrigierst sie in wenigen Minuten und postest das fertige 9:16-MP4 selbst.
 
 ## Was sich gegenüber v1 ändert
 
@@ -25,7 +25,7 @@ Eine lokale Windows-App macht aus freigegebenen GTA-RP-Streamaufnahmen bis zu f�
 
 | | Pilot |
 |---|---|
-| **Eingabe** | 3 freigegebene VODs eines GTA-RP-Creators als MP4 oder MKV. Ein festes Stream-Layout, Deutsch. |
+| **Eingabe** | 3 öffentlich verfügbare YouTube-Videos als Testmaterial (D-01): am besten Stream-Mitschnitte desselben deutschsprachigen Creators mit gleichem Layout, je 1–3 Stunden. Veröffentlicht wird nur aus Material mit Freigabe, etwa über ein Clipping-Programm. |
 | **Ausgabe** | Pro VOD bis zu 5 Vorschläge mit Zeitmarken und Begründung. Fertiger Clip als 1080 × 1920, H.264, AAC 48 kHz, 30 fps, `yuv420p`, mit Untertiteln. Dazu Caption-Text und Manifest. |
 | **Veröffentlichung** | Du lädst manuell in der TikTok-App hoch. Die App postet nichts. |
 
@@ -44,7 +44,7 @@ Eine lokale Windows-App macht aus freigegebenen GTA-RP-Streamaufnahmen bis zu f�
 
 | Rolle | Wer | Aufgaben |
 |---|---|---|
-| Entscheider, Material, Bewertung | **Du** | Creator und Freigabe, VODs, Annotation, Clips am Handy ansehen, Freigabe, Posten, Entscheidungen |
+| Entscheider, Material, Bewertung | **Du** | Testvideos auswählen, Annotation, Clips am Handy ansehen, Freigabe, Posten, Entscheidungen |
 | Coding-Agent (schreibt) | **Claude Code** in Claude Desktop (Code → Lokal), alternativ Codex | Code, Tests, FFmpeg-Läufe, Commits, `PROJECT_STATE.md` |
 | Planungs- und Prüfchat (liest) | **ChatGPT** oder **claude.ai**, über den GitHub-Connector | Entscheidungen vorbereiten, Ergebnisse gegenprüfen, Recherche. Änderungen als Übergabe oder Pull Request |
 | KI im Produkt | Sprachmodell per API (ab Phase 2b) | Momente bewerten. Alles Deterministische macht Code |
@@ -127,7 +127,7 @@ Jede Phase endet mit einem Gate, erst danach beginnt die nächste. Einzige Ausna
 
 **Vor dem Start von Phase 2:**
 
-1. **Material klären (D-01).** Entweder ein Creator gibt schriftlich frei, oder du nimmst eigene Aufnahmen. Die Freigabe muss abdecken: Bearbeitung, Verarbeitung durch KI-Dienste und Crayo, Posten auf welchen Accounts, kommerziell ja oder nein. Vorlage: [`templates/freigabe-checkliste.md`](../templates/freigabe-checkliste.md). Dazu das **Kalibrierungs-VOD**, wenn möglich mit getrennten OBS-Tonspuren (Mikrofon, Spiel) und Chat-Log.
+1. **Testmaterial wählen (D-01).** Drei öffentliche YouTube-Videos aussuchen, am besten vom selben Creator mit gleichem Layout und je 1–3 Stunden lang, zum Beispiel Stream-Mitschnitte von Papaplatte. Eines davon ist das **Kalibrierungs-VOD**, die anderen beiden sind die Test-VODs. Die Dateien legst du als MP4 oder MKV in die `inbox`. Wie du sie beschaffst, entscheidest du selbst; die App enthält keinen YouTube-Downloader und nimmt nur lokale Dateien an. Dieses Material dient nur zum Entwickeln und Bewerten. Daraus erzeugte Clips werden nicht veröffentlicht (siehe Abschnitt 10).
 
 **Bis Phase 5 (dürfen später kommen):**
 
@@ -136,7 +136,7 @@ Jede Phase endet mit einem Gate, erst danach beginnt die nächste. Einzige Ausna
 **Bis zur Auswertung in Phase 2c, gern während die Transkription läuft:**
 
 3. **Selbst annotieren, bevor du irgendeinen Vorschlag siehst.** Im Kalibrierungs-VOD einen Block von 60–90 Minuten vollständig ansehen und jeden guten Moment in [`templates/annotation.csv`](../templates/annotation.csv) eintragen, auch stille Szenen. Die Kurzvariante mit 30–45 Minuten geht auch, liefert aber eine weniger belastbare Trefferquote. Wichtig ist die Reihenfolge: Hast du die Vorschläge von Crayo oder der KI schon gesehen, färben sie dein Urteil.
-4. **Crayo bewerten, nicht nachmachen.** Dasselbe Kalibrierungs-VOD in Crayo (und/oder OpusClip) hochladen, nur wenn die Freigabe Drittanbieter erlaubt. Die Top 5 in [`templates/crayo-bewertung.csv`](../templates/crayo-bewertung.csv) bewerten: postbar ja oder nein, Grund, ungefähre Zeit im VOD und ein kurzes Zitat aus dem Clip. Über das Zitat findet der Coding-Agent die Stelle im Transkript. Kosten und Wartezeit notieren.
+4. **Crayo bewerten, nicht nachmachen.** Dasselbe Kalibrierungs-VOD in Crayo (und/oder OpusClip) geben. Bei YouTube-Videos geht das meist direkt über den Link; dabei gelten Crayos Nutzungsbedingungen. Die Top 5 in [`templates/crayo-bewertung.csv`](../templates/crayo-bewertung.csv) bewerten: postbar ja oder nein, Grund, ungefähre Zeit im VOD und ein kurzes Zitat aus dem Clip. Über das Zitat findet der Coding-Agent die Stelle im Transkript. Kosten und Wartezeit notieren.
 
 **Gate für Phase 2c:** Annotation und Crayo-Bewertung liegen vor, oder der Crayo-Test ist begründet als „nicht möglich“ vermerkt.
 
@@ -191,6 +191,7 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 - **Ton:** Lautheit normalisieren (`loudnorm`), Limiter, keine Musik hinzufügen.
 - **Grenzen:** Start und Ende rasten an Satz- oder Handlungsgrenzen ein und lassen sich korrigieren.
 - **Caption-Vorschlag:** Die KI schreibt aus dem Transkript einen kurzen Posting-Text, du prüfst ihn. Er darf nur behaupten, was im Clip zu sehen oder zu hören ist.
+- **Testmaterial kennzeichnen:** Steht `publish_allowed` auf `false`, enthält der Dateiname `NUR-TEST`, und das Manifest vermerkt es.
 - **`ttclip render`** schreibt in eine temporäre Datei, prüft sie mit ffprobe und benennt sie erst dann um. Das Exportpaket enthält MP4, SRT, `caption.txt` und `manifest.json` (Quelle, Kandidat, EditPlan-Version, Hash).
 
 **Gate:** 5 Clips laufen am Handy mit Ton sauber. Die Nacharbeitszeit ist gemessen.
@@ -232,7 +233,7 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
 
 | Objekt | Inhalt | Ab Phase |
 |---|---|---|
-| Source | ID, Originalpfad, SHA-256, ffprobe-Daten, Creator, Verweis auf die Freigabe | 2 |
+| Source | ID, Originalpfad, SHA-256, ffprobe-Daten, Creator, Herkunfts-URL, `publish_allowed` (Standard `false`), Verweis auf die Freigabe (falls vorhanden) | 2 |
 | Transcript | Source-ID, Modell und Version, Sprache, Tonspur, Segmente mit Wortzeiten; unveränderlich | 2 |
 | Signal | Typ (Lautheit, Pause, Chat), Zeitreihe, Version | 2 |
 | Candidate | ID, Event-ID, `start_ms`/`peak_ms`/`end_ms`, Begründung, Rubrikwerte, Unsicherheit, Prompt- und Modellversion | 2 |
@@ -309,8 +310,16 @@ In diesem Plan stehen bewusst keine Anbieterpreise. Sie werden vor dem ersten be
 
 ## 10. Rechte und Plattformen
 
-- Nur Material mit schriftlicher Freigabe des Creators oder eigene Aufnahmen. Eine Twitch- oder YouTube-URL ist keine Freigabe. Es gibt keinen allgemeinen Downloader.
-- Verarbeitungsrecht und Veröffentlichungsrecht sind getrennt zu klären. Ein Upload zu Crayo, OpusClip oder einer KI-API ist eine Verarbeitung durch Drittanbieter.
+Es gibt zwei Stufen (D-01):
+
+| Stufe | Material | Erlaubt |
+|---|---|---|
+| **Testen** (Phase 2–5) | Beliebige öffentliche YouTube-Videos | Lokal analysieren, transkribieren, an KI-APIs und Crayo zur Auswertung geben, Test-Clips erzeugen und am Handy ansehen. **Nicht** veröffentlichen, nicht weitergeben |
+| **Veröffentlichen** (nach dem Pilot bzw. sobald geklärt) | Nur mit Freigabe: Clipping-Programm des Creators, schriftliche Zusage oder eigene Aufnahmen | Posten nach den Regeln der Freigabe (Plattformen, Nennung, Hashtags). Vorlage: [`templates/freigabe-checkliste.md`](../templates/freigabe-checkliste.md) |
+
+- Jede Quelle bekommt in `source.json` ein Feld `publish_allowed` (Standard `false`). Exporte aus Testmaterial tragen `NUR-TEST` im Dateinamen und im Manifest; so wird kein Testclip versehentlich gepostet.
+- Die App enthält keinen YouTube-Downloader und nimmt nur lokale Dateien an. Wie du sie beschaffst, liegt bei dir; die YouTube-Nutzungsbedingungen schränken Downloads ein.
+- Keine Rechtsberatung: Die interne Analyse ist eine andere Lage als die Veröffentlichung. Vor dem ersten Post gilt die Freigabe-Checkliste.
 - **GTA:** Die veröffentlichte Fanregel von Rockstar deckt nichtkommerzielle Nutzung. Ein kommerzielles Modell muss gesondert geprüft werden.
 - **TikTok:** manueller Upload. Eine eigene Direct-Post-Automatik ist laut TikTok-Richtlinie für private interne Tools nicht vorgesehen.
 - **Monetarisierung:** Das Creator Rewards Program hängt von Kontoland und Originalität ab. Laut früherer Recherche ist es in Österreich nicht verfügbar. Es ist kein Umsatz eingeplant, bis das geprüft ist (D-02).

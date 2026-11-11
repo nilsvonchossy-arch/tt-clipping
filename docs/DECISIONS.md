@@ -4,9 +4,9 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 
 | ID | Thema | Status | Festlegung bzw. Frage | v1-Bezug |
 |---|---|---|---|---|
-| D-01 | Material und Freigabe | **offen** | Gibt ein Creator schriftlich frei, oder nimmst du eigene Aufnahmen? Das ist das Gate für Phase 1 und 2. | v1 00 §7 |
+| D-01 | Material und Freigabe | festgelegt (11.11., Nutzer) | **Testen:** beliebige öffentliche YouTube-Videos, nur lokal und zur Auswertung (auch per KI-API und Crayo), nicht veröffentlichen. **Veröffentlichen:** nur mit Freigabe, etwa über ein Clipping-Programm (z. B. Papaplatte, Regeln noch prüfen). Die App hat keinen YouTube-Downloader. Quellen tragen `publish_allowed` (Standard `false`), Testexporte `NUR-TEST` im Namen | v1 00 §7 |
 | D-02 | Geschäftsmodell | **offen** | Dienstleistung für einen Creator (Posten auf dessen Accounts) oder eigene Clip-Accounts? Davon hängen Rechte, Monetarisierung und spätere Upload-Anbindungen ab. | v1 00 §8 |
-| D-03 | Nische im Pilot | Annahme | Deutschsprachiges GTA RP, ein Creator, ein festes Layout | D03, D04 |
+| D-03 | Nische im Pilot | Annahme | Deutschsprachige Streamer-Inhalte (Variety, Just Chatting oder GTA RP). Für die drei Pilot-Videos möglichst ein Creator mit festem Layout, z. B. Papaplatte | D03, D04 |
 | D-04 | Umfang des Pilots | festgelegt (v2) | Abgeschlossene VODs, manueller Review, manueller Upload, kein automatisches Posten | D02, D05, D08 |
 | D-05 | Reihenfolge | festgelegt (v2) | Erst Machbarkeitstest der Momentsuche (Phase 2), dann Clip-Qualität und Oberfläche | 08 §5 (geändert) |
 | D-06 | Technik | festgelegt (v2) | Python 3.12 mit uv, FFmpeg, faster-whisper auf der CPU, JSON-Dateien, ab Phase 4 SQLite, ein Worker. Kein PostgreSQL und kein Docker im Pilot | D06, 01 §2 (geändert) |
@@ -33,3 +33,4 @@ Nur hier gelten Entscheidungen. Chats und Agenten schlagen vor, der Nutzer entsc
 | 11.11.2026 | Idee des Nutzers: Die KI soll von Crayo lernen. Umgesetzt als D-16 (bewertete Beispiele, zwei Runden ohne und mit Beispielen) und D-17 (Annotation darf später kommen, aber vor dem Ansehen von Vorschlägen). Die Rollen aus v1 sind in BAUPLAN §2 den Phasen zugeordnet; einen eigenen Schritt „Chats bauen“ gibt es nicht. Neue Vorlage `templates/crayo-bewertung.csv`. |
 | 11.11.2026 | Der Dropbox-Speicher des Nutzers reicht nicht für große Aufnahmen. Der Eingang ist jetzt lokal (`TTClipping-Daten\inbox`, Standard in `ttclip.toml`), D-07 ist angepasst. Dropbox bleibt optional für fertige Clips. Der leere Ordner `Dropbox\TT-Clipping\inbox` wurde entfernt. |
 | 11.11.2026 | Wunsch des Nutzers: externe Werkzeuge (z. B. Higgsfield) rechtzeitig vorschlagen. Umgesetzt als D-18, BAUPLAN §14 und `docs/WERKZEUGE.md` mit Kandidaten pro Phase. Higgsfield ist dort als „Idee, frühestens Phase 3“ bewertet (Cover, Hook, Upscaling; KI-Kennzeichnung nötig). |
+| 11.11.2026 | Der Nutzer will zum Trainieren beliebige YouTube-Videos nutzen statt einen Creator anzufragen. D-01 ist festgelegt mit zwei Stufen (Testen vs. Veröffentlichen), D-03 erweitert. Ein offizielles Papaplatte-Clipping-Programm ließ sich per Websuche nicht belegen; die Regeln werden vor dem ersten Post gelesen. `prompts/PHASE1-CREATOR-CHATGPT.md` gilt erst für die Veröffentlichungsfreigabe. |

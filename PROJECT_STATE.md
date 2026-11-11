@@ -37,7 +37,7 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 
 ## Nächster Schritt
 
-- **Nutzer, für den Start von Phase 2 nötig:** D-01 klären (Creator mit Freigabe nach [templates/freigabe-checkliste.md](templates/freigabe-checkliste.md) oder eigene Aufnahmen) und das **Kalibrierungs-VOD** nach `C:\Users\nilsv\TTClipping-Daten\inbox` legen. Bei eigenen Aufnahmen trägst du diesen Ordner in OBS als Aufnahmepfad ein.
+- **Nutzer, für den Start von Phase 2 nötig:** drei öffentliche YouTube-Videos aussuchen (möglichst ein Creator, gleiches Layout, je 1–3 h; D-01) und das erste davon als **Kalibrierungs-VOD** (MP4/MKV) nach `C:\Users\nilsv\TTClipping-Daten\inbox` legen. Die anderen beiden nicht ansehen und nicht auswerten, bis Phase 5.
 - **Nutzer, darf später kommen (D-17):**
   - Annotation in `annotation.csv`, bevor du irgendeinen Vorschlag siehst; gut während der Transkription.
   - Danach Crayo-Top-5 in `crayo-bewertung.csv`. Beides muss bis Phase 2c fertig sein.
@@ -47,11 +47,11 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 
 ## Offene Entscheidungen (Top 5)
 
-D-01 Material · D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die Transkription · D-11 API-Anbieter
+D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die Transkription · D-11 API-Anbieter · D-12 iPad-Zugang
 
 ## Blocker
 
-- Kein Testmaterial (D-01). Phase 2 kann erst danach beginnen.
+- Das erste Testvideo liegt noch nicht in der `inbox`. Phase 2 startet, sobald es da ist.
 
 ## Umgebung (geprüft 11.11.2026)
 

@@ -1,5 +1,7 @@
 # Phase 1 in ChatGPT: Creator gewinnen, Freigabe, Lieferung
 
+> **Seit 11.11. erst für die Veröffentlichung nötig (D-01).** Zum Trainieren und Testen reichen öffentliche YouTube-Videos. Diese Anleitung brauchst du erst, wenn du Clips posten willst und dafür eine Freigabe einholst. Gibt es ein Clipping-Programm des Creators, ersetzt dessen Regelwerk die Schritte 1–3; prüfe es dann mit Prompt 2 gegen die Checkliste.
+
 Ziel: Am Ende liegen eine schriftliche Freigabe und das erste Kalibrierungs-VOD in `C:\Users\nilsv\TTClipping-Daten\inbox`. D-01 ist im Repo eingetragen.
 
 **ChatGPT liest das Repo, schreibt aber nicht hinein.** Was ins Repo gehört, liefert ChatGPT als Übergabe; ein Coding-Agent übernimmt sie.
