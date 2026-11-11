@@ -10,8 +10,8 @@ Stand 11.11.2026. Tests mit deinem Material und Freigaben stehen beim jeweiligen
 
 | Werkzeug | Wofür / was es spart | Kosten | Daten und Rechte | Status |
 |---|---|---|---|---|
-| **Crayo** | Vergleich und Quelle bewerteter Beispiele (D-08, D-16) | kostenpflichtig, vor dem Test prüfen | Upload zu einem Drittanbieter; die Freigabe muss das erlauben | eingeplant |
-| **OpusClip** | Zweiter Vergleich; hat laut Anbieter eine API | kostenpflichtig, prüfen | wie Crayo | Idee |
+| **Crayo** | Vergleich und Quelle bewerteter Beispiele (D-08, D-16) | kostenpflichtig, vor dem Test prüfen | Upload zu einem Drittanbieter; die Freigabe muss das erlauben | zurückgestellt (nur kostenpflichtig) |
+| **OpusClip** | Vergleich und Quelle bewerteter Beispiele (D-08, D-16); laut Anbieter auch API | kostenlose Stufe genutzt (11.11.) | wie Crayo | **im Einsatz** |
 | **TwitchDownloader** (Open Source, MIT; Windows-App und CLI) | Lädt den **Chat eines VODs als JSON**, auf Wunsch auch das VOD. Liefert das Chat-Signal für Phase 2 ohne Handarbeit | kostenlos | Nur für VODs des Creators mit Freigabe oder eigene. Der Chat enthält Nutzernamen; nur zählen, nicht veröffentlichen | vorgeschlagen, sobald der Creator feststeht |
 | **Twitch Video Producer** (offiziell) | Der Creator lädt seine eigenen VODs herunter | kostenlos | beim Creator | eingeplant (Lieferweg) |
 | **OBS Studio** | Eigene Aufnahmen direkt in die `inbox`, als MKV mit getrennten Tonspuren | kostenlos | lokal | eingeplant, falls eigene Aufnahmen |
