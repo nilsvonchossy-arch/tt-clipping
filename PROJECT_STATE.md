@@ -1,6 +1,6 @@
 # Projektstatus
 
-Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `phase-2b-runde1` (von `main`, noch nicht gemergt)
+Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `main` (Runde 1 gemergt)
 
 ## Aktuelle Phase
 
@@ -183,3 +183,11 @@ D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die Transkription · D
 - FFmpeg/ffprobe 9.0.2 (gyan.dev über WinGet) mit libx264, aac, libass, `ebur128`, `loudnorm`.
 - Git, GitHub CLI angemeldet. 148 GB frei auf C:.
 - Lokale Konfiguration `ttclip.toml` (nicht in Git) zeigt auf `C:\Users\nilsv\TTClipping-Daten`. Die Inbox ist lokal; als Exports-Kopie dient `Dropbox\TT-Clipping\exports`.
+
+## Vergleich Runde 1 (nach Abschluss, 11.11.)
+
+Grobe Überlappung der Zeitbereiche, noch keine Postbarkeits-Bewertung (die folgt in 2c):
+- **Mit OpusClip:** 5 von 5 KI-Vorschlägen liegen in Szenen, die auch Opus gewählt hat.
+- **Mit der Nutzer-Annotation:** 2 von 5, nämlich Polizeiflucht/Zug (4:21) und Sportwagen (7:49). Nicht gefunden haben KI und Opus die Nutzer-Momente bei 1:05 (Geisel), 14:19 (Lamar) und 22:30 (Hausüberfall); beide konzentrieren sich auf die ersten 12 Minuten.
+- KI-Clips sind 20–36 s lang, Opus-Clips 40–143 s.
+- **Nächster Schritt:** Runde 2 mit Beispielen aus `referenz\annotation_KAL-01_v1.json` und `referenz\opus-bewertung.csv`. Die Opus-Momente gelten dort als positive Moment-Beispiele, der Fehler lag beim Layout. Danach 2c: Vorschauen und Blindbewertung beider Runden.
