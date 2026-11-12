@@ -160,14 +160,15 @@ Ziel: belegen, ob eine KI in deutschem GTA RP gute Momente findet, bevor eine Ob
   - *Runde 1* arbeitet nur mit der Rubrik aus Abschnitt 7. Sie ist die saubere Messung.
   - *Runde 2* bekommt zusätzlich Beispiele in `prompts/beispiele_v1.md`. Der Coding-Agent baut sie aus deiner Annotation (gute Momente), den von dir als postbar bewerteten Crayo-Clips (gute Momente) und den verworfenen Crayo-Clips mit Grund (was zu vermeiden ist, etwa „laut, aber ohne Pointe“).
   - Runde 2 läuft auf demselben VOD, aus dem die Beispiele stammen, und fällt deshalb eher zu gut aus. Ob die Beispiele wirklich helfen, zeigt erst Phase 5.
+  - *Umsetzung 12.11. (D-19):* Runde 2 nutzt den eigenen Prompt `prompts/ranking_v2.md`. Er ergänzt Erzählbogen, begründete Varianten (`variant_of`), Länge über 60 s mit Begründung, `peak_ms = null` für reine Bildhöhepunkte und Grenzen am Ereignis statt am ersten/letzten Wort. Gewichte und Priorität bleiben wie in §7. Für dieses VOD gab es keine Negativbeispiele mit Grund: Die sechs bewerteten OpusClip-Clips sind positive Moment-Beispiele, weil nur das Layout falsch war. Die Beispiele stehen abstrahiert in `beispiele_v1.md`, die konkreten Daten lokal unter `referenz`.
 - **Lernen heißt hier:** Beispiele und Regeln stehen versioniert im Repo, und jede Sitzung liest sie dort. Weder ein Chat noch das Modell merkt sich etwas dauerhaft. Crayo dient als bewertete Beispielquelle, nicht als Maßstab für „gut“.
 - **Wenn das trägt:** `ttclip rank` schickt denselben Prompt per API. Die JSON-Antwort wird validiert (IDs, Zeitbereiche, Wertebereiche, Duplikate). Modell, Prompt-Version, Tokens und Kosten landen im CostLog. Fehlt ein Schlüssel oder schlägt der Aufruf fehl, greift eine Baseline aus den Signalen.
 - **Sprecher:** Das Modell markiert Sprecherwechsel aus dem Kontext. Eine echte Sprechertrennung, etwa mit pyannote, kommt nur dazu, wenn die Auswertung zeigt, dass falsche Zuordnung die Vorschläge verdirbt.
 
 **2c · Auswertung**
 
-- `ttclip preview` erzeugt einfache 9:16-Vorschauen (480 × 854, Gameplay mittig) für die Top 5 beider Runden.
-- `ttclip blind` mischt die Vorschläge aus Runde 1 und 2 und vergibt Zufalls-IDs. Du bewertest in [`templates/bewertung.csv`](../templates/bewertung.csv), ohne zu wissen, aus welcher Runde ein Vorschlag stammt. Die Crayo-Vorschläge hast du schon in Phase 1 bewertet.
+- `ttclip preview` erzeugt einfache 9:16-Vorschauen (480 × 854) für die Top 5 einer ausdrücklich genannten Kandidatenversion. Seit 12.11. (D-20): ganzes Quellbild auf volle Breite eingepasst, oben und unten schwarz (Letterbox) statt Mittencrop. So bleiben Gameplay, HUD und Ränder sichtbar, und eine eingebrannte Facecam erscheint nur einmal.
+- `ttclip blind` mischt die Vorschläge aus Runde 1 und 2 und vergibt Zufalls-IDs. Du bewertest in [`templates/bewertung.csv`](../templates/bewertung.csv), ohne zu wissen, aus welcher Runde ein Vorschlag stammt. Die Zuordnung und der Seed liegen nur intern unter `quellen\<id>\blind`. Überschneidungen zwischen den Runden bleiben im Nenner. Die OpusClip-Vorschläge hast du schon in Phase 1 bewertet.
 - Kennzahlen je Runde: Precision@5 mit Nenner und Treffer gegen deine Annotation (welche guten Momente hat die KI verpasst?). Dazu der Vergleich mit Crayos postbaren Top 5, die Laufzeit pro Stufe und die Kosten.
 
 **Entscheidung nach Phase 2**, festgehalten in [DECISIONS.md](DECISIONS.md). Maßgeblich ist die bessere Runde. Liegen die beiden Runden auf verschiedenen Seiten einer Schwelle, zählt im Zweifel Runde 1.

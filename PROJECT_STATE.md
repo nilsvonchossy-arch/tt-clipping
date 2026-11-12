@@ -1,51 +1,85 @@
 # Projektstatus
 
-Stand: 11.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `main` (Runde 1 gemergt)
+Stand: 12.11.2026 · Plan: [docs/BAUPLAN.md](docs/BAUPLAN.md) v2 · Branch: `phase-2b-runde2` (ausgehend von `main` e8d9276)
 
 ## Aktuelle Phase
 
-**Phase 2b, Runde 1 (Ranking ohne API): umgesetzt, Prüfungen bestanden.** Auf `phase-2b-runde1`
-gepusht, noch nicht nach `main` gemergt. Runde 2 und Phase 2c nicht begonnen.
-Phase 2a bleibt abgeschlossen (technisches Gate bestanden). Fünf Nutzerhighlights liegen als
-lokale Rohfassung vor; die Vergleichsbewertung (D-16/D-17) bleibt offen.
+**Phase 2b Runde 2 und Phase 2c: technisch fertig, redaktionelle Abnahme offen.** Runde 2 (Ranking mit
+Beispielen und Codex-Forschung) ist versioniert. Beide Runden sind als Vorschau gerendert und
+in einem Blindpaket gemischt. **Das Phase-2-Qualitätsgate (mindestens 3 von 5 postbar,
+Precision@5, Treffer gegen die Annotation) wartet auf deine Bewertung.** Kennzahlen gibt es erst danach.
+Runde 1 ist seit fb054ac in `main`; Runde 2 und 2c liegen auf `phase-2b-runde2` und sind noch nicht gemergt.
+
+> **Vor der Blindbewertung:** Bitte keine Kandidatenlisten, `candidates.json`, Vorschauordner,
+> `INTERN_…`-Protokolle oder `zuordnung.json` öffnen. Deshalb steht hier auch keine Top-5-Tabelle mehr.
+> Die Runde-1-Tabelle stand bis Commit e8d9276 in dieser Datei. Wer sie gelesen hat, kennt einen Teil der
+> Herkunft; die Bewertung ist dann nur teilweise blind.
+
+## Bewertung durch dich (offen)
+
+- Paket: `C:\Users\nilsv\TTClipping-Daten\referenz\blind\20261112T002500483369-d5e296eda6c0-NUR-TEST\`
+- Darin `bewertung.csv` (10 Zeilen, nur `blind_id` ausgefüllt), `videos\B-XXXX-NUR-TEST.mp4`, `LIES_MICH.txt`.
+- Jede Zeile: `postbar` ja/nein, die fünf 0–4-Werte, bei „nein“ ein `fehlergrund`, `nacharbeit_min`, `notiz`.
+- Danach rechnet ein Agent je Runde Precision@5, Treffer gegen deine Annotation und den Opus-Vergleich und
+  trägt die Entscheidung nach BAUPLAN Phase 2 in `docs/DECISIONS.md` ein.
+
+## Phase 2c · technische Fertigstellung
+
+Ausgeführt am 12.11.2026 mit FFmpeg 9.0.2, kein Upload, keine KI-API.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `ttclip preview` Runde 1 (Kandidaten `20261111T224038446867-e892f0666563`) | bestanden: Vorschau `20261112T002008956299-e724dde0a16f`, 5 Dateien |
+| `ttclip preview` Runde 2 (Kandidaten `20261112T002339769266-84da089d3a94`) | bestanden: Vorschau `20261112T002340917530-c35a3947d3e0`, 5 Dateien |
+| Gleiche Vorschauparameter für beide Runden | bestanden: 480×854, ganzes Quellbild auf volle Breite (480×270), Letterbox, H.264/AAC, ohne Metadaten (D-20) |
+| ffprobe je Datei | bestanden: Größe, Codecs; Dauer +20 bis +32 ms gegenüber dem Intervall (Grenze ±150 ms) |
+| Visuelle Sichtung (Kontaktbögen, je 12 Bilder) | bestanden: Gameplay, Minimap/HUD, eingebrannte Facecam, Chat und Spieluntertitel sichtbar, keine Randverluste, keine doppelte Facecam. Nachteil: Bildband klein, Text am Handy kaum lesbar |
+| Ton | bestanden: `volumedetect` auf allen 10, mittlerer Pegel −16,9 bis −23,1 dB; **nicht angehört** |
+| `ttclip blind` | bestanden: Paket `20261112T002500483369-d5e296eda6c0-NUR-TEST`, 10 Zufalls-IDs, Zuordnung und Seed nur intern |
+| Informationsleck im Paket | bestanden: Dateinamen, CSV, `LIES_MICH.txt`, `paket.json` ohne Runde, Rang, Score, Arbeitstitel oder Versionen (automatische Prüfung und Stichprobe); gleiche Zeitstempel der Videos. Nicht verdeckt: Clipdauer und Dateigröße |
+| Überschneidungen zwischen den Runden | 3 Paare, bleiben im Nenner (in `zuordnung.json` vermerkt) |
+| Redaktionelle Abnahme, Kennzahlen, Phase-2-Gate | **nicht ausgeführt**, wartet auf deine Bewertung |
+
+## Phase 2b · Runde 2
+
+Erstellt am 12.11.2026 durch claude-opus-5-5 (Claude Code, Abo), **kein API-Aufruf, keine Kosten**.
+Auftrag: `referenz\codex-opus-uebergabe-v1\CLAUDE_AUFTRAG.md` (Übernahme aus Codex).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Runde 1 unverändert | bestanden: `ranking_v1.md` SHA-256 `92ae08c1…` gleich (Test); `candidates-check` der Runde-1-Version mit neuem Code ok, dieselben 2 Längenwarnungen |
+| `prompts/ranking_v2.md`, `prompts/beispiele_v1.md` | erledigt; abstrahiert, ohne Zitate oder Quellzeiten; Ladeverweise mit SHA-256 auf lokale Daten |
+| Lokale Beispieldatei | erledigt: `referenz\beispiele_v1_lokal.json` (17 Beispiele: H01–H05 Nutzer, O1–O6 Opus positiv wegen `wrong_crop`, O7–O12 nur beobachtet) |
+| Tatsächlich gelesene lokale Quellen | 12 Dateien mit Hash im Manifest (`local_inputs_read`); der Codex-Patch wurde nur gelesen |
+| Entwurf aus allen 30 Fenstern, Grenzen mit Bild geprüft | erledigt: 17 Ereignisse, 15 Kontaktbögen aus dem Original, Szenenhinweise (`scdet`) und Wortzeiten nur als Hinweise |
+| Erster Lauf `20261112T001959124162-e78543bd7af6` | **fehlerhaft und ersetzt:** Bei der Vorschau-Sichtung zeigte sich bei einem Kandidaten ein zu hoher Hook-Wert, weil die Bildhandlung später einsetzt als notiert (Details im internen Protokoll; nach der Bewertung offenlegen). Die Version bleibt erhalten, wird aber nicht verwendet |
+| Korrektur 1 `20261112T002339769266-84da089d3a94` | bestanden: `candidates` und `candidates-check` ok, 0 Warnungen; `round = 2`, Prompt- und Beispiel-Hashes im Manifest |
+| Regeländerungen offen ausgewiesen | erledigt: `rule_changes` im Entwurf, D-19 |
+| Aussagekraft | Kalibrierung auf bekannten Beispielen desselben VODs, **kein Blindtest**, kein Nachweis allgemeiner Qualität oder Opus-Ähnlichkeit |
+
+Intern (erst nach der Bewertung öffnen): `quellen\<source_id>\entwuerfe\INTERN_laufprotokoll_runde2_2c_vor_bewertung_nicht_oeffnen.md`.
+
+## Tests (12.11.2026, tatsächlicher Checkout)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `uv run --offline --locked pytest` | bestanden: 155 Tests (107 bisherige + 32 Ranking v2 + 16 Vorschau/Blind), synthetische Medien |
+| `uv run --offline --locked ttclip doctor` | bestanden: 0 Fehler, 0 Warnungen |
+| Forschungs-Gesamttest von Codex | nicht übernommen: dort 3 OneDrive-bedingte Doctor-Fehler; die Abnahme oben stammt nur aus diesem Checkout |
 
 ## Phase 2b · Runde 1
 
 Erstellt am 11.11.2026 in einem frischen Kontext durch claude-opus-5-5 (Claude Code, Abo).
-**Kein API-Aufruf, kein Download, keine Kosten** (daher kein CostLog-Eintrag).
-
-**Unabhängigkeit:** Gelesen wurden `AGENTS.md`, `PROJECT_STATE.md`, BAUPLAN Phase 2, §6, §7 und §14,
-`docs/WERKZEUGE.md`, die 30 Fenster, `signals.json` und `source.json`. Nicht geöffnet wurden
-`TTClipping-Daten\referenz\`, Nutzer-Highlights, Ergebnisse externer Werkzeuge, Beispiele und
-`docs/DECISIONS.md`. Beim Lesen von BAUPLAN Phase 3 war eine Zeile zum Ergebnis eines externen
-Werkzeugs sichtbar. Sie betrifft nur den Bildausschnitt und nennt keine Momente.
+**Kein API-Aufruf, kein Download, keine Kosten** (daher kein CostLog-Eintrag). Seit fb054ac in `main`.
+Gelesen wurden nur Rubrik, Fenster, Signale und Quelle; keine Referenzen oder Beispiele.
 
 | Prüfung | Ergebnis |
 |---|---|
-| `prompts/ranking_v1.md` nach §7 (Gewichte, 0–4, `null`, Ausschlüsse, Duplikate, Ausgabeschema) | erledigt; SHA-256 steht im Manifest jeder Kandidatenversion |
-| Entwurf gegen 30 Fenster validiert | erster Lauf **fehlgeschlagen**: drei unvollständige `window_ids` (E06, E09, E11) erkannt, nichts geschrieben. Nach Korrektur bestanden |
-| `ttclip candidates` am Kalibrierungs-VOD | bestanden: Version `20261111T224038446867-e892f0666563`, Top 5 + 7 weitere bewertet, 2 Ausschlüsse |
-| `ttclip candidates-check` (Bash und PowerShell) | bestanden: Hashes, Zeiten innerhalb `[0, 2205106]`, Werte, Belege, keine doppelten Events. 2 Warnungen: E05 19,7 s und E08 19,5 s unter typischen 20 s |
-| Tests (`uv run --locked pytest`) | bestanden: 107 Tests (75 bisherige + 32 neue in `tests/test_ranking.py`), synthetische Daten |
-| Redaktionelle Qualität der Vorschläge | **nicht ausgeführt**: Bild nicht angesehen, keine Vorschau. Gehört zu Phase 2c (blinde Bewertung) |
-
-Top 5 (Quellzeit in ms, Priorität 0–100):
-
-| Rang | Event | Arbeitstitel | Intervall | Priorität | Unsicherheit |
-|---|---|---|---|---|---|
-| 1 | E01 | Game Over wegen schlechtem Rizz | [540000, 569300) | 86,25 | mittel |
-| 2 | E02 | Banküberfall: nur 200.000 für drei | [125000, 156300) | 75 | niedrig |
-| 3 | E03 | Saul Goodman ruft die Bullen | [710000, 746800) | 75 | mittel |
-| 4 | E04 | Flucht vor dem Zug | [261500, 290600) | 75 | hoch |
-| 5 | E05 | Zwei Minuten GTA und alles kaputt | [469500, 489200) | 68,75 | mittel |
-
-- Ergebnis und Begründungen: `TTClipping-Daten\quellen\<source_id>\candidates\20261111T224038446867-e892f0666563\candidates.json`
-  (nicht in Git, enthält Transkriptzitate); Entwurf unter `...\entwuerfe\ranking_v1-runde1.json`.
-- Beobachtungen zum Material: GTA-5-Story-Modus statt RP und ein bereits geschnittener
-  YouTube-Zusammenschnitt. Daher ist `audience` höchstens 3. Mehrere Pointen passieren nur im Bild
-  (E04, E12 mit `payoff = null`). Ein Bereich mit rassistischen Beleidigungen im Spieldialog
-  ist als Plattformrisiko vermerkt, nicht als Kandidat. E03 und E05 teilen das Thema Fahr-Chaos
-  (Vielfaltshinweis im Ergebnis).
+| `prompts/ranking_v1.md` nach §7 | erledigt; SHA-256 steht im Manifest jeder Kandidatenversion |
+| Entwurf gegen 30 Fenster validiert | erster Lauf **fehlgeschlagen** (drei unvollständige `window_ids`), nach Korrektur bestanden |
+| `ttclip candidates` | bestanden: Version `20261111T224038446867-e892f0666563`, Top 5 + 7 weitere, 2 Ausschlüsse |
+| `ttclip candidates-check` | bestanden, 2 Längenwarnungen (19,7 s und 19,5 s) |
+| Redaktionelle Qualität | wird mit dem Blindpaket bewertet |
 
 ## Gate Phase 2a
 
@@ -103,8 +137,8 @@ der lokal eingelesenen PCM-Samples; kein zusätzlicher Download und keine Änder
   Abgleich mit dem Bildinhalt **nicht ausgeführt**; keine neuen KI-Vorschläge erzeugt.
 - Nutzerhinweis: Das VOD war schwer zu bewerten; später ein weiteres Kalibrierungs-VOD versuchen.
   Die zwei zurückgehaltenen Test-VODs bleiben bis Phase 5 unangetastet. Die Aussagekraft dieses ersten VODs ist begrenzt.
-- Dieser Chat kennt nun die Nutzerreferenz. Eine unabhängige Runde 1 muss in einem frischen Kontext
-  ohne diese Referenz, Titel oder daraus abgeleitete Beispiele erfolgen. Phase 2b bleibt unbegonnen.
+- Runde 1 lief am 11.11. in einem frischen Kontext ohne diese Referenz. Runde 2 nutzt sie ausdrücklich als
+  Beispielquelle (12.11., `beispiele_v1`).
 
 ## Gate Phase 0
 
@@ -120,7 +154,12 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 
 ## Erledigt (mit Beleg)
 
-- 11.11.: Phase 2b Runde 1 auf `phase-2b-runde1`: versionierter Prompt `prompts/ranking_v1.md`,
+- 12.11.: Phase 2b Runde 2 und Phase 2c auf `phase-2b-runde2` (Übernahme aus Codex):
+  `prompts/ranking_v2.md`, `prompts/beispiele_v1.md`, Regeln je Promptversion in `src/ttclip/ranking.py`
+  (Varianten, `peak_ms = null`, Länge mit Begründung, Erzählbogen, Hashes lokaler Beispielquellen),
+  `src/ttclip/preview.py` (`ttclip preview`), `src/ttclip/blind.py` (`ttclip blind`), 48 neue Tests,
+  README, D-19, D-20. Ergebnisse siehe oben.
+- 11.11.: Phase 2b Runde 1 (seit fb054ac in `main`): versionierter Prompt `prompts/ranking_v1.md`,
   Modul `src/ttclip/ranking.py` mit `ttclip candidates` (Entwurf prüfen, Priorität rechnen,
   unveränderlich versionieren) und `ttclip candidates-check`, 32 neue Tests, README-Abschnitt.
   Ergebnis am Kalibrierungs-VOD siehe „Phase 2b · Runde 1“.
@@ -151,20 +190,26 @@ Geprüft am 11.11.2026 mit uv 0.13.7, Python 3.12.16, FFmpeg 9.0.2:
 - Die Belegprüfung stellt nur fest, dass Zitate wörtlich im Transkript stehen. Ob die Deutung stimmt,
   prüft sie nicht. Dass „Vielfalt“ beachtet wurde, steht nur als Hinweis im Ergebnis und wird nicht maschinell erzwungen.
 - Ohne `PYTHONIOENCODING=utf-8` zeigt die Windows-Konsole Umlaute in Fehlermeldungen als `?`; die Dateien sind korrekt UTF-8.
+- Runde 2 ist auf demselben VOD kalibriert, aus dem die Beispiele stammen. Ob die Regeln allgemein helfen,
+  zeigt erst eine unbekannte Quelle (Phase 5).
+- Bildprüfung in Runde 2 über Kontaktbögen (Stichproben im Abstand von Sekunden), kein Ansehen in Echtzeit.
+  Eine falsche Grenznotiz wurde erst bei der Vorschau-Sichtung gefunden (Korrektur 1).
+- Die Vorschau zeigt das volle Bild nur als kleines Band (480×270). Für die Momentbewertung reicht das,
+  zum Posten nicht. Das Layout folgt in Phase 3.
+- Im Blindpaket verraten Clipdauer und Dateigröße nichts direkt, unterscheiden sich aber; Runde-2-Clips
+  sind im Mittel länger. Wer die alte Runde-1-Tabelle kennt, kann Inhalte zuordnen.
+- Die Variantenprüfung stellt nur fest, dass eine Begründung vorhanden ist, nicht ob sie redaktionell stimmt.
 
 ## Nächster Schritt
 
-- **Phase 2b Runde 1 ist fertig** und auf `phase-2b-runde1` gepusht. Der Merge nach `main` steht noch aus
-  und braucht ein OK des Nutzers.
-- **Danach (eigener Auftrag):** Runde 2 mit `prompts/beispiele_v1.md` aus Nutzerannotation und bewerteten
-  Vergleichsclips (D-16). Sie läuft auf neuer Prompt-/Entwurfsversion und überschreibt Runde 1 nicht.
-  Anschließend Phase 2c: `ttclip preview` und `ttclip blind` für die Top 5 beider Runden.
-- **Nutzer:** zwei Test-VODs bis Phase 5 zurückhalten und vorher weder ansehen noch auswerten.
-- **Nutzer, darf später kommen (D-17):**
-  - Fünf Highlights liegen als lokale JSON-Rohfassung vor (siehe Nutzerreferenz); ungefähre Zeiten sind gekennzeichnet.
-    Vor der Auswertung bei Bedarf vervollständigen und in die Annotation-Tabelle überführen.
-  - Danach Crayo-Top-5 in `crayo-bewertung.csv`. Beides muss bis Phase 2c fertig sein.
-  - Die zwei Test-VODs werden erst in Phase 5 gebraucht.
+- **Du:** das Blindpaket bewerten (siehe „Bewertung durch dich“). Bitte vorher keine Kandidaten- oder
+  Vorschaudaten öffnen. Vorhandene Bewertungen werden nie überschrieben; ein neues Paket hätte neue IDs.
+- **Danach (Agent):** Zuordnung auflösen, Kennzahlen je Runde mit Nennern (Precision@5, Treffer gegen
+  H01–H05, Vergleich mit den Opus-Momenten) berechnen und die Phase-2-Entscheidung als Vorschlag in
+  `docs/DECISIONS.md` eintragen. Überschneidungen zwischen den Runden bleiben im Nenner.
+- **Merge:** `phase-2b-runde2` nach `main`, sobald du die technische Fertigstellung freigibst.
+- **Unabhängig:** Codex untersucht die nachgereichten Opus-Plätze 13–18 separat; daraus wurde hier nichts
+  übernommen. Die zwei Test-VODs bleiben bis Phase 5 unangetastet.
 - **Nutzer, nebenbei:** den ChatGPT-GitHub-Connector für `tt-clipping` freigeben.
 
 ## Offene Entscheidungen (Top 5)
@@ -173,21 +218,11 @@ D-02 Geschäftsmodell · D-09 Budget · D-10 Rechner für die Transkription · D
 
 ## Blocker
 
-- Keine technischen Blocker für Phase 2a und 2b Runde 1. D-10 kann anhand der gemessenen 37,79 min pro Quellstunde bewertet werden.
-- Nutzerannotation liegt als vorläufige Rohfassung vor; Crayo-Bewertung fehlt weiterhin für Phase 2c.
-  Die zwei zurückgehaltenen Test-VODs werden erst in Phase 5 benötigt.
+- Keine technischen Blocker. Die redaktionelle Abnahme und das Phase-2-Gate warten auf deine Bewertung des Blindpakets.
 
-## Umgebung (geprüft 11.11.2026)
+## Umgebung (geprüft 11.11.2026, Doctor erneut 12.11.2026)
 
 - uv 0.13.7 über WinGet. Python 3.12.16 wird von uv verwaltet; `python` im System ist weiter nur der Store-Alias, das ist egal.
 - FFmpeg/ffprobe 9.0.2 (gyan.dev über WinGet) mit libx264, aac, libass, `ebur128`, `loudnorm`.
-- Git, GitHub CLI angemeldet. 148 GB frei auf C:.
+- Git, GitHub CLI angemeldet. 141 GB frei auf C: (12.11.).
 - Lokale Konfiguration `ttclip.toml` (nicht in Git) zeigt auf `C:\Users\nilsv\TTClipping-Daten`. Die Inbox ist lokal; als Exports-Kopie dient `Dropbox\TT-Clipping\exports`.
-
-## Vergleich Runde 1 (nach Abschluss, 11.11.)
-
-Grobe Überlappung der Zeitbereiche, noch keine Postbarkeits-Bewertung (die folgt in 2c):
-- **Mit OpusClip:** 5 von 5 KI-Vorschlägen liegen in Szenen, die auch Opus gewählt hat.
-- **Mit der Nutzer-Annotation:** 2 von 5, nämlich Polizeiflucht/Zug (4:21) und Sportwagen (7:49). Nicht gefunden haben KI und Opus die Nutzer-Momente bei 1:05 (Geisel), 14:19 (Lamar) und 22:30 (Hausüberfall); beide konzentrieren sich auf die ersten 12 Minuten.
-- KI-Clips sind 20–36 s lang, Opus-Clips 40–143 s.
-- **Nächster Schritt:** Runde 2 mit Beispielen aus `referenz\annotation_KAL-01_v1.json` und `referenz\opus-bewertung.csv`. Die Opus-Momente gelten dort als positive Moment-Beispiele, der Fehler lag beim Layout. Danach 2c: Vorschauen und Blindbewertung beider Runden.

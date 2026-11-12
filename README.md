@@ -2,7 +2,7 @@
 
 Lokale Windows-App: aus freigegebenen GTA-RP-Streamaufnahmen begründete Clipvorschläge erstellen, prüfen und als 9:16-MP4 exportieren. Gepostet wird manuell.
 
-**Stand:** Phase 2a: Import, lokale Transkription, Signale und Transkriptfenster. Ranking und Bewertung folgen separat. Details in [PROJECT_STATE.md](PROJECT_STATE.md).
+**Stand:** Phase 2c technisch umgesetzt: Ranking Runde 1 und 2 ohne API, Vorschauen und Blindpaket. Die redaktionelle Bewertung durch den Nutzer steht aus. Details in [PROJECT_STATE.md](PROJECT_STATE.md).
 
 | Datei | Inhalt |
 |---|---|
@@ -123,3 +123,48 @@ uv run --offline --locked ttclip candidates-check $id
   Änderungen an Ergebnis, Prompt oder Fenstern. Exit-Code 1 bei Fehlern.
 - `priority = 25 × Σ(Gewicht × Wert)` nach BAUPLAN §7. Bei `null` bleibt `priority` `null`;
   sortiert wird dann nach `priority_lower` (null als 0). Gleichstand: geringere Unsicherheit, dann früherer Start.
+
+## Phase 2b Runde 2: Ranking mit Beispielen
+
+Runde 2 nutzt [`prompts/ranking_v2.md`](prompts/ranking_v2.md) und [`prompts/beispiele_v1.md`](prompts/beispiele_v1.md)
+(D-19). Die konkreten Beispiele mit Zeiten liegen nur lokal unter `<daten>\referenz`. Der Entwurf nennt jede
+gelesene lokale Datei mit SHA-256 in `local_inputs_read`; `candidates` prüft diese Hashes und schreibt sie ins
+Manifest, zusammen mit dem SHA-256 von `beispiele_v1.md`.
+
+```powershell
+$id = 'b4f2fc4c7c0f3c6adf691fcb050c69e94b7a6648c2890af8a2347977c1036d9b-a0'
+$env:PYTHONIOENCODING = 'utf-8'
+uv run --offline --locked ttclip candidates $id --draft "C:\Users\nilsv\TTClipping-Daten\quellen\$id\entwuerfe\ranking_v2-runde2-korrektur1.json"
+uv run --offline --locked ttclip candidates-check $id --version 20261112T002339769266-84da089d3a94
+```
+
+- Die Regeln hängen an `prompt_version`. `ranking_v1` wird genau wie in Runde 1 geprüft.
+- Nur in `ranking_v2`: `round = 2`, Pflichtfelder `event_kind`, `narrative`, `boundary_notes` und `asr_caveats`.
+  Dazu `length_reason` über 60 s, `peak_ms: null` nur mit Unsicherheit ≥ `medium` und einer Notiz zu `peak_ms`.
+  Hohe Überlappung ist nur mit `variant_of` und `variant_reason` erlaubt, exakte Duplikate nie. In den Top 5 steht
+  höchstens eine Fassung je Variantengruppe; die Sortierung nach §7-Priorität bleibt.
+- `candidates-check` meldet einen geänderten Prompt oder eine geänderte Beispieldatei als Fehler. Eine danach
+  veränderte lokale Beispielquelle erscheint als Warnung.
+
+## Phase 2c: Vorschau und Blindpaket
+
+```powershell
+uv run --offline --locked ttclip preview $id --candidates 20261111T224038446867-e892f0666563
+uv run --offline --locked ttclip preview $id --candidates 20261112T002339769266-84da089d3a94
+uv run --offline --locked ttclip blind $id --preview <vorschau_runde1> --preview <vorschau_runde2>
+```
+
+- `preview` verlangt die Kandidatenversion ausdrücklich und prüft sie vorher mit `candidates-check`. Es rendert
+  die Top 5 (`--top N`) aus dem unveränderten `original.mp4` nach `<daten>\quellen\<id>\previews\<version>`.
+  Das Format ist 480×854: ganzes Quellbild auf volle Breite, Seitenverhältnis erhalten, oben und unten schwarz
+  (D-20). Kodiert wird mit H.264 und AAC, ohne Metadaten. Jede Datei wird zuerst temporär geschrieben,
+  dann mit ffprobe geprüft (Größe, Codecs, Dauer ±150 ms) und erst danach übernommen. Dazu kommt je Clip ein
+  Kontaktbogen mit 12 Bildern. Bei `publish_allowed: false` tragen die Dateien `NUR-TEST` im Namen. Ein
+  Renderfehler hinterlässt keine Version.
+- `blind` braucht mindestens zwei Vorschauversionen. Es mischt alle Clips und vergibt Zufalls-IDs (`B-XXXX`).
+  Das Paket entsteht unter `<daten>\referenz\blind\<paket>-NUR-TEST\` mit `videos\`, `bewertung.csv`
+  (Kopf aus `templates/bewertung.csv`, ohne Beispielzeile, Felder leer), `LIES_MICH.txt` und `paket.json`.
+  Zuordnung, Seed und Überschneidungen zwischen den Versionen stehen nur intern in
+  `<daten>\quellen\<id>\blind\<paket>\zuordnung.json`. Vor dem Schreiben prüft `blind` das Paket auf
+  Herkunftsmerkmale. Jeder Aufruf erzeugt ein neues Paket; vorhandene Bewertungen werden nie überschrieben.
+- Nicht verdeckt bleiben die Clipdauer und Inhalte, die man schon aus anderen Quellen kennt.

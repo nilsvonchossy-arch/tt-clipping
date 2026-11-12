@@ -66,6 +66,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_check = sub.add_parser("candidates-check", help="Gespeicherte candidates.json erneut prüfen")
     p_check.add_argument("source_id")
     p_check.add_argument("--version", help="Kandidatenversion (Standard: jüngste)")
+    p_prev = sub.add_parser("preview", help="9:16-Vorschauen (480×854, Letterbox) der Top-Kandidaten rendern")
+    p_prev.add_argument("source_id")
+    p_prev.add_argument("--candidates", required=True, help="Kandidatenversion (ausdrücklich, kein latest)")
+    p_prev.add_argument("--top", type=int, default=5, help="Anzahl ab Rang 1 (Standard: 5)")
+    p_blind = sub.add_parser("blind", help="Vorschauen mischen, Zufalls-IDs vergeben, Bewertungspaket anlegen")
+    p_blind.add_argument("source_id")
+    p_blind.add_argument("--preview", action="append", required=True, dest="previews",
+                         help="Vorschauversion; mindestens zweimal angeben")
+    p_blind.add_argument("--seed", type=int, help="nur für Tests: fester Zufallswert")
     return parser
 
 
@@ -94,10 +103,23 @@ def cmd_probe(args, config) -> int:
 
 def cmd_pipeline(args, config) -> int:
     try:
-        if args.command in ("ingest", "signals"):
+        if args.command in ("ingest", "signals", "preview"):
             ffmpeg = find_tool("ffmpeg", config.ffmpeg)
             if not ffmpeg:
                 raise PipelineError("ffmpeg nicht gefunden; `ttclip doctor` ausführen.")
+        if args.command == "preview":
+            from ttclip.preview import preview
+            ffprobe = find_tool("ffprobe", config.ffprobe)
+            if not ffprobe:
+                raise PipelineError("ffprobe nicht gefunden; `ttclip doctor` ausführen.")
+            result = preview(config.data_root, args.source_id, args.candidates, ffmpeg, ffprobe, top=args.top)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return EXIT_OK
+        if args.command == "blind":
+            from ttclip.blind import blind
+            result = blind(config.data_root, args.source_id, args.previews, seed=args.seed)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return EXIT_OK
         if args.command == "ingest":
             from ttclip.ingest import ingest
             ffprobe = find_tool("ffprobe", config.ffprobe)
@@ -150,5 +172,5 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_USAGE
     commands = {"doctor": cmd_doctor, "probe": cmd_probe,
                 **{name: cmd_pipeline for name in ("ingest", "transcribe", "signals", "windows",
-                                                 "candidates", "candidates-check")}}
+                                                 "candidates", "candidates-check", "preview", "blind")}}
     return commands[args.command](args, config)
